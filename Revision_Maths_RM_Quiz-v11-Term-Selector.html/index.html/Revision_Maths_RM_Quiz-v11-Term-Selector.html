@@ -1,0 +1,3648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revision Maths (RM) — Year 9 Higher (9H/10I) Autumn &amp; Spring Exam Prep</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%231d4ed8'/><stop offset='100%' stop-color='%230f296e'/></linearGradient></defs><rect x='2' y='2' width='60' height='60' rx='13' fill='url(%23g)'/><path d='M15 2 L49 2 Q62 2 62 15 L62 24 L2 42 L2 15 Q2 2 15 2 Z' fill='%23ffffff' fill-opacity='0.11'/><text x='32' y='42' font-family='Segoe UI, Roboto, Arial, sans-serif' font-size='27' font-weight='800' fill='%23ffffff' text-anchor='middle' letter-spacing='-1'>RM</text></svg>">
+<style>
+  :root {
+    --primary: #1e40af;
+    --primary-light: #3b82f6;
+    --primary-bg: #eff6ff;
+    --hint-color: #0369a1;
+    --hint-bg: #f0f9ff;
+    --hint-border: #7dd3fc;
+    --help-color: #b45309;
+    --help-bg: #fffbeb;
+    --help-border: #fcd34d;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --error: #b91c1c;
+    --error-bg: #fee2e2;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  @keyframes cardSlideIn {
+    0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes optionPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.018); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes drawerReveal {
+    0% { opacity: 0; transform: translateY(-6px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes modalPop {
+    0% { opacity: 0; transform: scale(0.88) translateY(16px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35); }
+    50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+  }
+
+  .top-banner {
+    background: linear-gradient(135deg, #0f296e 0%, #1d4ed8 100%);
+    color: white;
+    padding: 28px 20px 38px;
+    border-bottom: 5px solid #f59e0b;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  .brand-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .rm-logo-icon {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(10, 22, 60, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .rm-logo-icon:hover {
+    transform: rotate(-4deg) scale(1.06);
+  }
+
+  .top-banner h1 {
+    margin: 0;
+    font-size: 1.9rem;
+    font-weight: 700;
+  }
+
+  .top-banner p {
+    margin: 0;
+    color: #dbeafe;
+    font-size: 0.98rem;
+  }
+
+  .controls-bar {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: -24px auto 18px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border: 1px solid var(--border);
+  }
+
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Difficulty Segmented Selector */
+  .difficulty-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+
+  .difficulty-pills {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: wrap;
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 10px;
+    gap: 4px;
+  }
+
+  .diff-pill {
+    position: relative;
+    z-index: 1;
+    border: none;
+    background: transparent;
+    color: #334155;
+    padding: 7px 14px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: color 0.22s ease, transform 0.15s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .diff-pill:hover:not(:disabled) {
+    color: #0f172a;
+    transform: translateY(-1px);
+  }
+
+  .diff-pill:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  .diff-pill.active[data-diff="easy"] {
+    background: #15803d;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(21, 128, 61, 0.32);
+    animation: optionPop 0.28s ease;
+  }
+
+  .diff-pill.active[data-diff="mid"] {
+    background: #1d4ed8;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(29, 78, 216, 0.32);
+    animation: optionPop 0.28s ease;
+  }
+
+  .diff-pill.active[data-diff="hard"] {
+    background: #7c3aed;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.32);
+    animation: optionPop 0.28s ease;
+  }
+
+  .diff-pill.active[data-diff="extreme"] {
+    background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
+    color: #ffffff;
+    box-shadow: 0 2px 10px rgba(185, 28, 28, 0.38);
+    animation: optionPop 0.28s ease;
+  }
+
+  .diff-pill:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .diff-desc {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #475569;
+    transition: opacity 0.2s ease;
+  }
+
+  .timer-bar {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .timer-setup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .timer-setup input[type="range"] {
+    accent-color: var(--primary);
+    cursor: pointer;
+    width: 135px;
+    transition: transform 0.15s ease;
+  }
+
+  .timer-setup input[type="range"]:hover:not(:disabled) {
+    transform: scaleY(1.12);
+  }
+
+  .value-pill {
+    font-weight: 700;
+    color: #1e40af;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 4px 10px;
+    border-radius: 6px;
+    min-width: 64px;
+    text-align: center;
+    font-size: 0.9rem;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+  }
+
+  .value-pill.bump {
+    transform: scale(1.12);
+    background: #dbeafe;
+  }
+
+  .timer-badge {
+    font-variant-numeric: tabular-nums;
+    font-size: 1.38rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: #eff6ff;
+    border: 1.5px solid #bfdbfe;
+    padding: 6px 14px;
+    border-radius: 8px;
+    min-width: 96px;
+    text-align: center;
+    transition: all 0.25s ease;
+  }
+
+  .timer-badge.warning {
+    color: #b45309;
+    background: #fef3c7;
+    border-color: #fcd34d;
+  }
+
+  .timer-badge.danger {
+    color: #b91c1c;
+    background: #fee2e2;
+    border-color: #fca5a5;
+    animation: pulseGlow 1.2s infinite;
+  }
+
+  .controls-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  select, button {
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  button:hover:not(:disabled) {
+    transform: translateY(-1.5px);
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  select {
+    border: 1.5px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    max-width: 340px;
+  }
+
+  select:hover {
+    border-color: var(--primary-light);
+    background: #ffffff;
+  }
+
+  select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    box-shadow: 0 2px 6px rgba(30, 64, 175, 0.22);
+  }
+
+  .btn-primary:hover {
+    background: #1e3a8a;
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+  }
+
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--text);
+    border: none;
+  }
+
+  .btn-secondary:hover {
+    background: #cbd5e1;
+  }
+
+  .btn-timer {
+    background: #0f766e;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    font-size: 0.92rem;
+    box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+  }
+
+  .btn-timer:hover:not(:disabled) {
+    background: #115e59;
+  }
+
+  .btn-hint {
+    background: var(--hint-bg);
+    color: var(--hint-color);
+    border: 1.5px solid var(--hint-border);
+    padding: 5px 12px;
+    font-size: 0.85rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .btn-hint:hover {
+    background: #e0f2fe;
+    border-color: #0284c7;
+  }
+
+  .btn-help {
+    background: var(--help-bg);
+    color: var(--help-color);
+    border: 1.5px solid var(--help-border);
+    padding: 5px 12px;
+    font-size: 0.85rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .btn-help:hover {
+    background: #fef3c7;
+    border-color: #f59e0b;
+  }
+
+  .btn-check-q {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1.5px solid #93c5fd;
+    padding: 11px 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 9px;
+  }
+
+  .btn-check-q:hover:not(:disabled) {
+    background: #dbeafe;
+    border-color: #2563eb;
+  }
+
+  .progress-info {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+
+  /* Time Up Banner & Modal */
+  .time-up-banner {
+    display: none;
+    background: #fef2f2;
+    border: 2px solid #ef4444;
+    border-left: 8px solid #dc2626;
+    color: #7f1d1d;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.12);
+    animation: drawerReveal 0.3s ease;
+  }
+
+  .time-up-banner.visible {
+    display: block;
+  }
+
+  .time-up-banner h2 {
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+    color: #991b1b;
+  }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(3px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-overlay.visible {
+    display: flex;
+  }
+
+  .modal-card {
+    background: white;
+    border-radius: 16px;
+    max-width: 460px;
+    width: 100%;
+    padding: 28px 26px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.28);
+    border-top: 6px solid #dc2626;
+    animation: modalPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .modal-card h2 {
+    margin: 0 0 10px;
+    font-size: 1.65rem;
+    color: #991b1b;
+  }
+
+  .modal-card p {
+    margin: 0 0 18px;
+    color: #334155;
+    font-size: 1.02rem;
+  }
+
+  .modal-score {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-bg);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+
+  .score-panel {
+    display: none;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    border-left: 6px solid var(--primary);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    animation: cardSlideIn 0.35s ease;
+  }
+
+  .score-panel.visible {
+    display: block;
+  }
+
+  .score-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .score-big {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .question-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    border: 1.5px solid var(--border);
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.2s ease;
+    animation: cardSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .question-card:hover {
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  }
+
+  .question-card.answered-card {
+    border-color: #93c5fd;
+  }
+
+  .question-card.correct {
+    border-left: 6px solid var(--success);
+  }
+
+  .question-card.incorrect {
+    border-left: 6px solid var(--error);
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .q-meta-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .topic-badge {
+    background: var(--primary-bg);
+    color: var(--primary);
+    border: 1px solid #bfdbfe;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .term-badge {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .diff-tag {
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+
+  .diff-tag.easy {
+    background: #dcfce7;
+    color: #15803d;
+  }
+
+  .diff-tag.mid {
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+
+  .diff-tag.hard {
+    background: #f3e8ff;
+    color: #7c3aed;
+  }
+
+  .diff-tag.extreme {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+  }
+
+  .q-num {
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 0.96rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .q-diagram {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: auto;
+    transition: background-color 0.2s ease;
+  }
+
+  .q-diagram svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Bigger question text */
+  .q-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0 0 18px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  .hint-box {
+    display: none;
+    background: var(--hint-bg);
+    border: 1.5px solid var(--hint-border);
+    border-left: 5px solid #0284c7;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    font-size: 0.96rem;
+    color: #0c4a6e;
+  }
+
+  .hint-box.visible {
+    display: block;
+    animation: drawerReveal 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hint-box-title {
+    font-weight: 700;
+    color: #0369a1;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .help-box {
+    display: none;
+    background: var(--help-bg);
+    border: 1.5px solid var(--help-border);
+    border-left: 5px solid #f59e0b;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 0.96rem;
+    color: #78350f;
+  }
+
+  .help-box.visible {
+    display: block;
+    animation: drawerReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .help-box-title {
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .help-box ol {
+    margin: 6px 0 0;
+    padding-left: 20px;
+  }
+
+  .help-box li {
+    margin-bottom: 4px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    cursor: pointer;
+    background: #ffffff;
+    font-size: 1.05rem;
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .option-label:hover {
+    background: #eff6ff;
+    border-color: var(--primary-light);
+    transform: translateX(4px);
+  }
+
+  .option-label.selected {
+    background: #dbeafe;
+    border-color: #1d4ed8;
+    box-shadow: 0 3px 10px rgba(29, 78, 216, 0.16);
+    font-weight: 600;
+    animation: optionPop 0.28s ease;
+  }
+
+  .option-label input[type="radio"] {
+    accent-color: var(--primary);
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    transition: transform 0.15s ease;
+  }
+
+  .option-label.selected input[type="radio"] {
+    transform: scale(1.15);
+  }
+
+  .text-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* Bigger answer text boxes */
+  .answer-input {
+    width: 100%;
+    max-width: 360px;
+    padding: 14px 16px;
+    font-size: 1.12rem;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  .answer-input:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3.5px rgba(59, 130, 246, 0.22);
+    transform: scale(1.015);
+    background: #f8fafc;
+  }
+
+  .answer-input.has-value {
+    border-color: #2563eb;
+    background: #eff6ff;
+  }
+
+  .unit-hint {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 1.02rem;
+  }
+
+  .feedback {
+    display: none;
+    margin-top: 14px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    font-size: 0.98rem;
+  }
+
+  .feedback.visible {
+    display: block;
+    animation: drawerReveal 0.26s ease;
+  }
+
+  .feedback.correct {
+    background: var(--success-bg);
+    color: #14532d;
+    border: 1px solid #86efac;
+  }
+
+  .feedback.incorrect {
+    background: var(--error-bg);
+    color: #7f1d1d;
+    border: 1px solid #fca5a5;
+  }
+
+  .submit-footer {
+    text-align: center;
+    margin: 30px 0 60px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .submit-footer button {
+    padding: 14px 30px;
+    font-size: 1.08rem;
+  }
+
+  /* Invigilator Cutscene Stage */
+  .cutscene-stage {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+    height: 255px;
+    margin: 0 auto 18px;
+    background: linear-gradient(180deg, #e2e8f0 0%, #f8fafc 68%, #cbd5e1 68%, #94a3b8 100%);
+    border: 2px solid #94a3b8;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 10px rgba(15, 23, 42, 0.08);
+  }
+
+  .cutscene-caption {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.88);
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    z-index: 10;
+    letter-spacing: 0.01em;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .replay-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1e293b;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  .replay-btn:hover {
+    background: #ffffff;
+    border-color: #1d4ed8;
+    color: #1d4ed8;
+  }
+
+  @keyframes walkBounce {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
+
+  @keyframes legSwingA {
+    0%, 100% { transform: rotate(-16deg); }
+    50% { transform: rotate(16deg); }
+  }
+
+  @keyframes legSwingB {
+    0%, 100% { transform: rotate(16deg); }
+    50% { transform: rotate(-16deg); }
+  }
+
+  .invig-walking #invigBodyGroup { animation: walkBounce 0.34s infinite ease-in-out; }
+  .invig-walking #invigLegL { transform-origin: 0px 42px; animation: legSwingA 0.34s infinite ease-in-out; }
+  .invig-walking #invigLegR { transform-origin: 0px 42px; animation: legSwingB 0.34s infinite ease-in-out; }
+
+  @keyframes paperFly1 {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+    100% { opacity: 0; transform: translate(65px, -85px) rotate(140deg); }
+  }
+  @keyframes paperFly2 {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+    100% { opacity: 0; transform: translate(110px, -60px) rotate(-110deg); }
+  }
+  @keyframes paperFly3 {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+    100% { opacity: 0; transform: translate(40px, -95px) rotate(210deg); }
+  }
+
+  .papers-flying #flyPaper1 { animation: paperFly1 1.1s forwards ease-out; }
+  .papers-flying #flyPaper2 { animation: paperFly2 1.25s forwards ease-out; }
+  .papers-flying #flyPaper3 { animation: paperFly3 1.05s forwards ease-out; }
+
+  @keyframes shakeImpact {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-5px, 3px); }
+    40% { transform: translate(5px, -3px); }
+    60% { transform: translate(-4px, 2px); }
+    80% { transform: translate(3px, -1px); }
+  }
+
+  .stage-shake { animation: shakeImpact 0.38s ease-out; }
+
+  .modal-card.wide-modal {
+    max-width: 640px;
+    padding: 24px 22px;
+  }
+
+  .mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #eff6ff;
+    border: 1.5px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+
+  .term-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+
+  .term-pills {
+    display: inline-flex;
+    flex-wrap: wrap;
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 10px;
+    gap: 4px;
+  }
+
+  .term-pill {
+    border: none;
+    background: transparent;
+    color: #334155;
+    padding: 7px 14px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .term-pill:hover:not(:disabled) {
+    color: #0f172a;
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .term-pill.active {
+    background: #0f766e;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.28);
+  }
+
+  .term-pill:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .mode-pills {
+    display: inline-flex;
+    background: #dbeafe;
+    padding: 4px;
+    border-radius: 10px;
+    gap: 4px;
+  }
+
+  .mode-pill {
+    border: none;
+    background: transparent;
+    color: #1e3a8a;
+    padding: 7px 14px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .mode-pill:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .mode-pill.active {
+    background: #1e40af;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(30, 64, 175, 0.28);
+  }
+
+  .mode-pill:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .live-score-pill {
+    font-weight: 800;
+    font-size: 0.88rem;
+    color: #0f172a;
+    background: #ffffff;
+    border: 1.5px solid #93c5fd;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-banner">
+  <div class="container">
+    <div class="brand-header">
+      <svg class="rm-logo-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="RM Logo">
+        <defs>
+          <linearGradient id="rmBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1d4ed8"/>
+            <stop offset="100%" stop-color="#0f296e"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="64" height="64" rx="14" fill="url(#rmBlueGrad)"/>
+        <path d="M14 0 L50 0 Q64 0 64 14 L64 24 L0 44 L0 14 Q0 0 14 0 Z" fill="#ffffff" fill-opacity="0.11"/>
+        <text x="32" y="42" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="27" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="-1">RM</text>
+      </svg>
+      <h1>Revision Maths — 9H/10I Autumn &amp; Spring Exam Prep</h1>
+    </div>
+    <p>Tailored to your <strong>St Martin's 9H/10I Curriculum Map</strong>: Simultaneous Equations, Difference of Two Squares, Inequalities, Reciprocal/Exponential Graphs, Fractional &amp; Negative Indices, Surds, Standard Form, Algebraic Fractions, Recurring Decimals, Compound Interest, Reverse Percentages, Circle Theorems, Geometric/Fibonacci &amp; Quadratic Sequences.</p>
+  </div>
+</div>
+
+<!-- Pop-up modal with Invigilator Cutscene when test finishes -->
+<div class="modal-overlay" id="timeUpModal">
+  <div class="modal-card wide-modal">
+    <h2 id="modalTitleText">⏰ The Test Has Finished!</h2>
+    <p id="modalSubText">The invigilator is collecting your paper—watch where she's going!</p>
+    
+    <div class="cutscene-stage" id="cutsceneStage">
+      <div class="cutscene-caption" id="cutsceneCaption">⏳ Time's up! Pens down...</div>
+      <button type="button" class="replay-btn" onclick="playInvigilatorCutscene()">↻ Replay Scene</button>
+      <svg id="examHallSvg" width="100%" height="100%" viewBox="0 0 580 255" preserveAspectRatio="xMidYMid slice">
+        <rect x="0" y="0" width="580" height="174" fill="#eef2f6"/>
+        <rect x="42" y="24" width="76" height="86" rx="4" fill="#dbeafe" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="80" y1="24" x2="80" y2="110" stroke="#94a3b8" stroke-width="1.5"/>
+        <line x1="42" y1="67" x2="118" y2="67" stroke="#94a3b8" stroke-width="1.5"/>
+
+        <rect x="462" y="24" width="76" height="86" rx="4" fill="#dbeafe" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="500" y1="24" x2="500" y2="110" stroke="#94a3b8" stroke-width="1.5"/>
+        <line x1="462" y1="67" x2="538" y2="67" stroke="#94a3b8" stroke-width="1.5"/>
+
+        <circle cx="290" cy="48" r="22" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
+        <line x1="290" y1="48" x2="290" y2="33" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+        <line x1="290" y1="48" x2="301" y2="48" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+
+        <rect x="0" y="174" width="580" height="81" fill="#cbd5e1"/>
+        <line x1="0" y1="174" x2="580" y2="174" stroke="#94a3b8" stroke-width="2"/>
+
+        <g id="studentDeskGroup">
+          <rect x="34" y="142" width="34" height="8" rx="2" fill="#475569"/>
+          <rect x="34" y="108" width="7" height="40" rx="2" fill="#475569"/>
+          <line x1="38" y1="150" x2="38" y2="188" stroke="#334155" stroke-width="3"/>
+          <line x1="63" y1="150" x2="63" y2="188" stroke="#334155" stroke-width="3"/>
+
+          <circle cx="56" cy="100" r="13" fill="#fed7aa" stroke="#1e293b" stroke-width="2"/>
+          <path d="M44 96 Q56 82 68 96" fill="#1e293b"/>
+          <rect x="44" y="114" width="24" height="30" rx="6" fill="#2563eb" stroke="#1e293b" stroke-width="2"/>
+          <path d="M62 120 L92 134" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="94" cy="134" r="4" fill="#fed7aa"/>
+
+          <rect x="76" y="136" width="68" height="7" rx="2" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>
+          <line x1="84" y1="143" x2="84" y2="192" stroke="#475569" stroke-width="3.5"/>
+          <line x1="136" y1="143" x2="136" y2="192" stroke="#475569" stroke-width="3.5"/>
+          <text x="110" y="160" font-size="10" font-weight="800" fill="#475569" text-anchor="middle">YOU</text>
+
+          <g id="deskTestPaper">
+            <rect x="92" y="131" width="26" height="5" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+            <line x1="95" y1="133" x2="114" y2="133" stroke="#3b82f6" stroke-width="1"/>
+          </g>
+        </g>
+
+        <g id="obstacleChairGroup" transform="translate(302, 134)">
+          <rect x="14" y="4" width="54" height="6" rx="2" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>
+          <line x1="20" y1="10" x2="20" y2="58" stroke="#475569" stroke-width="3"/>
+          <line x1="62" y1="10" x2="62" y2="58" stroke="#475569" stroke-width="3"/>
+          <g id="trippingChair">
+            <rect x="-12" y="12" width="28" height="6" rx="2" fill="#475569"/>
+            <rect x="10" y="-14" width="6" height="32" rx="2" fill="#475569"/>
+            <line x1="-10" y1="18" x2="-15" y2="58" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="12" y1="18" x2="12" y2="58" stroke="#334155" stroke-width="3"/>
+          </g>
+        </g>
+
+        <g id="invigDeskGroup">
+          <rect x="462" y="132" width="88" height="9" rx="2" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
+          <rect x="470" y="141" width="72" height="52" fill="#92400e" stroke="#451a03" stroke-width="1.5"/>
+          <rect x="484" y="122" width="44" height="10" rx="2" fill="#1e293b"/>
+          <text x="506" y="130" font-size="7.5" font-weight="800" fill="#fbbf24" text-anchor="middle">INVIGILATOR</text>
+        </g>
+
+        <g id="flyingPapersGroup" opacity="0">
+          <rect id="flyPaper1" x="285" y="110" width="22" height="16" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+          <rect id="flyPaper2" x="292" y="114" width="22" height="16" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+          <rect id="flyPaper3" x="280" y="118" width="22" height="16" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+        </g>
+
+        <g id="crashBadge" opacity="0" transform="translate(295, 118)">
+          <polygon points="0,-24 7,-9 24,-12 13,2 25,15 8,13 2,28 -6,13 -23,17 -13,2 -24,-10 -7,-8" fill="#facc15" stroke="#dc2626" stroke-width="2"/>
+          <text x="0" y="4" font-size="11" font-weight="900" fill="#991b1b" text-anchor="middle">TRIP!</text>
+        </g>
+
+        <g id="invigilatorChar" transform="translate(435, 118)">
+          <g id="invigFallPivot" transform="rotate(0, 0, 72)">
+            <line id="invigLegL" x1="-5" y1="42" x2="-8" y2="74" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+            <line id="invigLegR" x1="5" y1="42" x2="8" y2="74" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+
+            <g id="invigBodyGroup">
+              <path d="M-13 8 L13 8 L16 44 L-16 44 Z" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+              <polygon points="-5,8 5,8 0,22" fill="#ffffff"/>
+
+              <g id="invigArmGroup">
+                <path d="M-8 14 L-22 26" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+                <rect id="invigClipboard" x="-34" y="16" width="18" height="22" rx="2" fill="#b45309" stroke="#0f172a" stroke-width="1.5"/>
+                <rect id="invigStolenPaper" x="-32" y="18" width="14" height="17" fill="#ffffff" stroke="#3b82f6" stroke-width="1.2" opacity="0"/>
+              </g>
+
+              <g id="invigHeadGroup" transform="translate(0, -8)">
+                <circle id="invigBun" cx="13" cy="-5" r="7" fill="#451a03" stroke="#0f172a" stroke-width="1.5"/>
+                <circle cx="0" cy="0" r="14" fill="#fde68a" stroke="#0f172a" stroke-width="2"/>
+                <path d="M-13 -3 Q0 -18 13 -3" fill="#451a03" stroke="#0f172a" stroke-width="1.5"/>
+                <g id="invigFaceFeatures">
+                  <rect x="-12" y="-4" width="8" height="6" rx="1.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                  <rect x="-2" y="-4" width="8" height="6" rx="1.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                  <line x1="-4" y1="-1" x2="-2" y2="-1" stroke="#0f172a" stroke-width="1.5"/>
+                  <circle id="pupilL" cx="-9" cy="-1" r="1.7" fill="#0f172a"/>
+                  <circle id="pupilR" cx="1" cy="-1" r="1.7" fill="#0f172a"/>
+                  <line x1="-12" y1="-7" x2="-5" y2="-5" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+                  <line x1="5" y1="-7" x2="-2" y2="-5" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+                  <line id="invigMouthLine" x1="-6" y1="7" x2="1" y2="7" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                  <circle id="invigMouthShock" cx="-3" cy="7" r="3.5" fill="#991b1b" opacity="0"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <line id="stareLine" x1="210" y1="109" x2="115" y2="104" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,4" opacity="0"/>
+      </svg>
+    </div>
+
+    <div class="modal-score" id="modalScoreText">0 / 20 (0%)</div>
+    <button class="btn-primary" style="width:100%; padding:12px;" onclick="closeTimeUpModal()">View My Results &amp; Answers</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="controls-bar">
+    <!-- Difficulty Mode Row -->
+    <div class="difficulty-bar">
+      <div class="controls-group">
+        <span style="font-weight:700; font-size:0.94rem; color:#1e293b;">🎯 Difficulty:</span>
+        <div class="difficulty-pills" id="difficultyPills">
+          <button type="button" class="diff-pill" data-diff="easy" onclick="setDifficulty('easy')">Easy</button>
+          <button type="button" class="diff-pill" data-diff="mid" onclick="setDifficulty('mid')">Mid</button>
+          <button type="button" class="diff-pill active" data-diff="hard" onclick="setDifficulty('hard')">Hard (Exam Level)</button>
+          <button type="button" class="diff-pill" data-diff="extreme" onclick="setDifficulty('extreme')">Extreme (Harder Than Test)</button>
+        </div>
+      </div>
+      <span class="diff-desc" id="difficultyDesc">Full 9H/10I GCSE Higher exam-standard multi-step questions</span>
+    </div>
+
+    <!-- Term / Scope Selector Row -->
+    <div class="term-bar">
+      <div class="controls-group">
+        <span style="font-weight:700; font-size:0.94rem; color:#1e293b;">📅 Term Scope:</span>
+        <div class="term-pills" id="termPills">
+          <button type="button" class="term-pill active" data-term="ALL" onclick="setTermScope('ALL')">All Terms</button>
+          <button type="button" class="term-pill" data-term="AUTUMN_1_2" onclick="setTermScope('AUTUMN_1_2')">Autumn 1 &amp; 2</button>
+          <button type="button" class="term-pill" data-term="SPRING_1_2" onclick="setTermScope('SPRING_1_2')">Spring 1 &amp; 2</button>
+        </div>
+      </div>
+      <span class="diff-desc" id="termScopeDesc">Includes both Autumn (1 &amp; 2) and Spring (1 &amp; 2) topics</span>
+    </div>
+
+    <!-- Marking Mode Row -->
+    <div class="mode-bar">
+      <div class="controls-group">
+        <span style="font-weight:700; font-size:0.94rem; color:#1e293b;">📋 Marking Mode:</span>
+        <div class="mode-pills" id="markingModePills">
+          <button type="button" class="mode-pill active" data-mode="end" onclick="setMarkingMode('end')">Submit at End</button>
+          <button type="button" class="mode-pill" data-mode="instant" onclick="setMarkingMode('instant')">Mark as You Finish</button>
+        </div>
+      </div>
+      <div class="controls-group">
+        <span class="live-score-pill" id="liveScoreBadge" style="display:none;">Live Mark: 0 / 0</span>
+        <span class="diff-desc" id="markingModeDesc">Answers are marked together when you submit or time runs out</span>
+      </div>
+    </div>
+
+    <!-- Filter & Submit Row -->
+    <div class="controls-row">
+      <div class="controls-group">
+        <label for="topicFilter" style="font-weight:600; font-size:0.94rem;">Filter Topic:</label>
+        <select id="topicFilter" onchange="filterQuestions()">
+          <option value="ALL">All Topics (Autumn &amp; Spring)</option>
+        </select>
+      </div>
+      <div class="controls-group">
+        <span class="progress-info" id="progressText">Answered: 0 / 20</span>
+        <button class="btn-secondary" onclick="resetQuiz()">🔄 Reset Test (New Questions)</button>
+        <button class="btn-primary" onclick="gradeQuiz(false)">Submit &amp; Mark</button>
+      </div>
+    </div>
+
+    <!-- Question Count & Timer Row -->
+    <div class="timer-bar">
+      <div class="timer-setup">
+        <span style="font-weight:700; font-size:0.94rem; color:#1e293b;">📝 Questions:</span>
+        <input type="range" id="questionCountSlider" min="10" max="40" step="1" value="20" oninput="updateQuestionCountSetting(this.value)">
+        <span class="value-pill" id="selectedQuestionsLabel">20 Qs</span>
+      </div>
+      <div class="timer-setup">
+        <span style="font-weight:700; font-size:0.94rem; color:#1e293b;">⏱️ Time Limit:</span>
+        <input type="range" id="timeSlider" min="0" max="75" step="1" value="45" oninput="updateTimerSetting(this.value)">
+        <span class="value-pill" id="selectedMinutesLabel">45 mins</span>
+      </div>
+      <div class="controls-group">
+        <span class="timer-badge" id="timerDisplay">45:00</span>
+        <button type="button" class="btn-timer" id="timerToggleBtn" onclick="toggleTimer()">▶ Start Timer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- On-screen banner when time runs out -->
+  <div class="time-up-banner" id="timeUpBanner">
+    <h2>⏰ The test has finished!</h2>
+    <div>Time is up! All answers have been automatically locked and marked below. Click <strong>🔄 Reset Test</strong> when you are ready to try a fresh set of questions.</div>
+  </div>
+
+  <div class="score-panel" id="scorePanel">
+    <div class="score-header">
+      <div>
+        <div style="font-size:0.9rem; font-weight:700; color:#475569; text-transform:uppercase;">Your 9H/10I Maths Quiz Result</div>
+        <div class="score-big" id="scoreDisplay">0 / 20 (0%)</div>
+        <div id="scoreMessage" style="margin-top:4px; color:#334155;"></div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-secondary" onclick="document.getElementById('timeUpModal').classList.add('visible'); playInvigilatorCutscene();">🎬 Watch Invigilator Scene</button>
+        <button class="btn-secondary" onclick="resetQuiz()">🔄 Try New Numbers</button>
+        <button class="btn-primary" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Review Below</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="quizContainer"></div>
+
+  <div class="submit-footer">
+    <button class="btn-primary" onclick="gradeQuiz(false)">Submit Test &amp; Check Answers</button>
+    <button class="btn-secondary" onclick="resetQuiz()">🔄 Reset Test (Generate New Questions)</button>
+  </div>
+</div>
+
+<script>
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function gcd(a, b) {
+  a = Math.abs(a);
+  b = Math.abs(b);
+  return b === 0 ? a : gcd(b, a % b);
+}
+
+function bumpPill(el) {
+  el.classList.remove("bump");
+  void el.offsetWidth;
+  el.classList.add("bump");
+}
+
+function makeEquationBanner(mainText, subText = "") {
+  if (!subText) {
+    return `<svg width="480" height="96" viewBox="0 0 480 96">
+      <rect x="12" y="12" width="456" height="72" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="240" y="56" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">${mainText}</text>
+    </svg>`;
+  }
+  return `<svg width="480" height="112" viewBox="0 0 480 112">
+    <rect x="12" y="12" width="456" height="88" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="240" y="48" font-size="18.5" font-weight="bold" fill="#0f172a" text-anchor="middle">${mainText}</text>
+    <text x="240" y="80" font-size="15.5" font-weight="bold" fill="#1e40af" text-anchor="middle">${subText}</text>
+  </svg>`;
+}
+
+// Difficulty State (Defaults to Hard Exam Level for 9H/10I)
+let currentDifficulty = "hard";
+let currentTermScope = "ALL"; // "ALL", "AUTUMN_1_2", "SPRING_1_2"
+let markingMode = "end"; // "end" or "instant"
+
+const termScopeDescriptions = {
+  ALL: "Includes both Autumn (1 & 2) and Spring (1 & 2) topics",
+  AUTUMN_1_2: "Focused on Autumn 1 & 2 curriculum topics only",
+  SPRING_1_2: "Focused on Spring 1 & 2 (FP1 / CP1 / Revision) topics only"
+};
+
+function setTermScope(scope) {
+  if (timerRunning || testFinishedByTimer) return;
+  currentTermScope = scope;
+
+  document.querySelectorAll(".term-pill").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.term === scope);
+  });
+
+  const desc = document.getElementById("termScopeDesc");
+  if (desc) desc.textContent = termScopeDescriptions[scope] || "";
+
+  generateNewQuestionSet();
+  initFilters();
+  renderQuestions();
+}
+
+const difficultyDescriptions = {
+  easy: "Core 9H/10I foundations: warm-up problems on each Autumn 1 & 2 topic",
+  mid: "Standard 9H/10I intermediate problems with multi-step reasoning",
+  hard: "Full 9H/10I GCSE Higher exam-standard multi-step questions",
+  extreme: "Grade 8–9 stretch: harder than the test with multi-theorem & algebraic twists"
+};
+
+const difficultyBadgeLabels = {
+  easy: "EASY",
+  mid: "MID",
+  hard: "HARD",
+  extreme: "EXTREME (HARDER THAN TEST)"
+};
+
+function setDifficulty(level) {
+  if (timerRunning || testFinishedByTimer) return;
+  currentDifficulty = level;
+
+  document.querySelectorAll(".diff-pill").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.diff === level);
+  });
+
+  const descEl = document.getElementById("difficultyDesc");
+  descEl.style.opacity = "0";
+  setTimeout(() => {
+    descEl.textContent = difficultyDescriptions[level];
+    descEl.style.opacity = "1";
+  }, 120);
+
+  generateNewQuestionSet();
+  initFilters();
+  renderQuestions();
+}
+
+// Timer state (adjustable from 0 mins to 75 mins)
+let selectedMinutes = 45;
+let remainingSeconds = selectedMinutes * 60;
+let timerInterval = null;
+let timerRunning = false;
+let testFinishedByTimer = false;
+
+function formatTime(totalSecs) {
+  const mins = Math.floor(totalSecs / 60);
+  const secs = totalSecs % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+function renderTimerDisplay() {
+  const disp = document.getElementById("timerDisplay");
+  disp.textContent = formatTime(remainingSeconds);
+  disp.classList.remove("warning", "danger");
+  if (remainingSeconds <= 60) {
+    disp.classList.add("danger");
+  } else if (remainingSeconds <= 300) {
+    disp.classList.add("warning");
+  }
+}
+
+function updateTimerSetting(val) {
+  selectedMinutes = parseInt(val, 10);
+  const label = document.getElementById("selectedMinutesLabel");
+  label.textContent = `${selectedMinutes} ${selectedMinutes === 1 ? "min" : "mins"}`;
+  bumpPill(label);
+
+  if (!timerRunning && !testFinishedByTimer) {
+    remainingSeconds = selectedMinutes * 60;
+    renderTimerDisplay();
+  }
+}
+
+function startTimer() {
+  if (timerRunning || testFinishedByTimer) return;
+
+  if (remainingSeconds <= 0) {
+    testFinishedByTimer = true;
+    document.getElementById("timeSlider").disabled = true;
+    document.getElementById("questionCountSlider").disabled = true;
+    document.querySelectorAll(".diff-pill").forEach(b => b.disabled = true);
+    document.querySelectorAll(".mode-pill").forEach(b => b.disabled = true);
+    document.querySelectorAll(".term-pill").forEach(b => b.disabled = true);
+    document.getElementById("timerToggleBtn").textContent = "⏹ Finished";
+    document.getElementById("timerToggleBtn").disabled = true;
+    handleTimeExpired();
+    return;
+  }
+
+  timerRunning = true;
+  document.getElementById("timeSlider").disabled = true;
+  document.getElementById("questionCountSlider").disabled = true;
+  document.querySelectorAll(".diff-pill").forEach(b => b.disabled = true);
+  document.querySelectorAll(".mode-pill").forEach(b => b.disabled = true);
+    document.querySelectorAll(".term-pill").forEach(b => b.disabled = true);
+  document.getElementById("timerToggleBtn").textContent = "⏸ Pause Timer";
+
+  timerInterval = setInterval(() => {
+    if (remainingSeconds > 0) {
+      remainingSeconds--;
+      renderTimerDisplay();
+    }
+    if (remainingSeconds <= 0) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      testFinishedByTimer = true;
+      document.getElementById("timerToggleBtn").textContent = "⏹ Finished";
+      document.getElementById("timerToggleBtn").disabled = true;
+      handleTimeExpired();
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  if (!timerRunning) return;
+  clearInterval(timerInterval);
+  timerRunning = false;
+  document.getElementById("timerToggleBtn").textContent = "▶ Resume Timer";
+}
+
+function toggleTimer() {
+  if (testFinishedByTimer) return;
+  if (timerRunning) {
+    pauseTimer();
+  } else {
+    startTimer();
+  }
+}
+
+function lockAllInputs(locked) {
+  document.querySelectorAll("#quizContainer input, #quizContainer .btn-check-q").forEach(el => {
+    el.disabled = locked;
+  });
+}
+
+function handleTimeExpired() {
+  lockAllInputs(true);
+  document.getElementById("timeUpBanner").classList.add("visible");
+  const resultSummary = gradeQuiz(true);
+  document.getElementById("modalTitleText").textContent = "⏰ Time's Up! The Test Has Finished!";
+  document.getElementById("modalSubText").textContent = "Your time limit ended and your paper is being collected...";
+  document.getElementById("modalScoreText").textContent = resultSummary;
+  document.getElementById("timeUpModal").classList.add("visible");
+  playInvigilatorCutscene();
+}
+
+function closeTimeUpModal() {
+  document.getElementById("timeUpModal").classList.remove("visible");
+  document.getElementById("scorePanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+// =========================================================================
+// 9H / 10I AUTUMN 1 & AUTUMN 2 CURRICULUM QUESTION GENERATORS (14 TOPICS)
+// Tiers: easy | mid | hard | extreme (Harder Than Test)
+// =========================================================================
+const questionGenerators = [
+  // 1. [Autumn 1] Simultaneous Equations
+  (diff) => {
+    if (diff === "easy") {
+      const x = randInt(2, 7);
+      const y = randInt(1, 6);
+      const c1 = x + y;
+      const c2 = 2 * x - y;
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Simultaneous Equations",
+        type: "input",
+        unit: "(x, y)",
+        diagram: makeEquationBanner(`x + y = ${c1}   and   2x − y = ${c2}`),
+        question: `Solve these simultaneous equations. Enter your answer as x, y (e.g. 4, 2).`,
+        hint: "Add the two equations together to eliminate +y and −y immediately!",
+        helpSteps: [
+          `Add equations: <strong>(x + y) + (2x − y) = ${c1} + ${c2}</strong> → <strong>3x = ${c1 + c2}</strong>.`,
+          `Divide by 3: <strong>x = ${x}</strong>.`,
+          `Substitute x = ${x} into x + y = ${c1}: <strong>y = ${c1} − ${x} = ${y}</strong>.`
+        ],
+        accepted: [`${x},${y}`, `(${x},${y})`, `x=${x},y=${y}`],
+        displayAnswer: `x = ${x}, y = ${y}`,
+        explanation: `Adding gives 3x = ${c1 + c2} ⇒ x = ${x}, then y = ${c1} − ${x} = ${y}.`
+      };
+    } else if (diff === "mid") {
+      const x = randInt(2, 6);
+      const y = randInt(1, 5);
+      const c1 = 2 * x + 3 * y;
+      const c2 = 4 * x + y;
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Simultaneous Equations",
+        type: "input",
+        unit: "(x, y)",
+        diagram: makeEquationBanner(`2x + 3y = ${c1}   and   4x + y = ${c2}`),
+        question: `Solve these simultaneous equations. Enter your answer as x, y (e.g. 3, 2).`,
+        hint: "Double the first equation so both start with 4x, then subtract.",
+        helpSteps: [
+          `Multiply first equation by 2: <strong>4x + 6y = ${2 * c1}</strong>.`,
+          `Subtract (4x + y = ${c2}): <strong>5y = ${2 * c1 - c2}</strong> → <strong>y = ${y}</strong>.`,
+          `Substitute back: <strong>4x + ${y} = ${c2}</strong> → <strong>x = ${x}</strong>.`
+        ],
+        accepted: [`${x},${y}`, `(${x},${y})`, `x=${x},y=${y}`],
+        displayAnswer: `x = ${x}, y = ${y}`,
+        explanation: `Doubling eq. 1 and subtracting eq. 2 gives 5y = ${5 * y} ⇒ y = ${y}, x = ${x}.`
+      };
+    } else if (diff === "hard") {
+      const x = randInt(-3, 5) || 3;
+      const y = randInt(-4, 4) || -2;
+      const c1 = 3 * x + 2 * y;
+      const c2 = 5 * x - 3 * y;
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Simultaneous Equations",
+        type: "input",
+        unit: "(x, y)",
+        diagram: makeEquationBanner(`3x + 2y = ${c1}   and   5x − 3y = ${c2}`),
+        question: `Solve these simultaneous equations (watch out for negative values). Enter as x, y (e.g. 4, -1).`,
+        hint: "Multiply the 1st equation by 3 and the 2nd equation by 2 to get +6y and −6y, then add.",
+        helpSteps: [
+          `Scale equations: <strong>9x + 6y = ${3 * c1}</strong> and <strong>10x − 6y = ${2 * c2}</strong>.`,
+          `Add them: <strong>19x = ${3 * c1 + 2 * c2}</strong> → <strong>x = ${x}</strong>.`,
+          `Substitute x = ${x}: <strong>3(${x}) + 2y = ${c1}</strong> → <strong>2y = ${c1 - 3 * x}</strong> → <strong>y = ${y}</strong>.`
+        ],
+        accepted: [`${x},${y}`, `(${x},${y})`, `x=${x},y=${y}`],
+        displayAnswer: `x = ${x}, y = ${y}`,
+        explanation: `19x = ${19 * x} ⇒ x = ${x}; substituting back gives y = ${y}.`
+      };
+    } else {
+      // EXTREME: Linear + Quadratic simultaneous equations where x > 0
+      const x1 = randInt(2, 5);
+      const x2 = -randInt(1, 4);
+      const m = randInt(1, 3);
+      const c = randInt(1, 4);
+      const y1 = m * x1 + c;
+      const k = x1 * x1 + y1 * y1;
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Simultaneous Equations",
+        type: "input",
+        unit: "(x, y where x > 0)",
+        diagram: makeEquationBanner(`x² + y² = ${k}   and   y = ${m === 1 ? "" : m}x + ${c}`, `Find the solution with x > 0`),
+        question: `Solve the non-linear simultaneous equations x² + y² = ${k} and y = ${m === 1 ? "" : m}x + ${c}. Give the solution where x > 0 as x, y.`,
+        hint: `Substitute y = ${m === 1 ? "" : m}x + ${c} into x² + y² = ${k}, expand the bracket, and solve the quadratic for x > 0.`,
+        helpSteps: [
+          `Substitute: <strong>x² + (${m === 1 ? "" : m}x + ${c})² = ${k}</strong>.`,
+          `Expand & collect like terms to get a quadratic in x, then factorise (one root is <strong>x = ${x1}</strong> > 0).`,
+          `Substitute x = ${x1} into y = ${m === 1 ? "" : m}x + ${c}: <strong>y = ${y1}</strong>.`
+        ],
+        accepted: [`${x1},${y1}`, `(${x1},${y1})`, `x=${x1},y=${y1}`],
+        displayAnswer: `x = ${x1}, y = ${y1}`,
+        explanation: `Substituting y = ${m === 1 ? "" : m}x + ${c} into x² + y² = ${k} gives x = ${x1} (for x > 0) and y = ${y1}.`
+      };
+    }
+  },
+
+  // 2. [Autumn 1] Factorising Quadratics (Difference of Two Squares)
+  (diff) => {
+    if (diff === "easy") {
+      const a = randInt(3, 12);
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Factorising Quadratics (Difference of Two Squares)",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`x² − ${a * a}`),
+        question: `Factorise fully using the difference of two squares:  x² − ${a * a}`,
+        hint: "Remember the identity a² − b² = (a + b)(a − b).",
+        helpSteps: [
+          `Notice that ${a * a} = <strong>${a}²</strong>.`,
+          `Apply a² − b² = (a + b)(a − b): <strong>(x + ${a})(x − ${a})</strong>.`
+        ],
+        accepted: [`(x+${a})(x-${a})`, `(x-${a})(x+${a})`],
+        displayAnswer: `(x + ${a})(x − ${a})`,
+        explanation: `x² − ${a * a} = x² − ${a}² = (x + ${a})(x − ${a}).`
+      };
+    } else if (diff === "mid") {
+      const m = pickRandom([2, 3, 4, 5]);
+      const a = pickRandom([3, 5, 7, 9]);
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Factorising Quadratics (Difference of Two Squares)",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`${m * m}x² − ${a * a}`),
+        question: `Factorise fully:  ${m * m}x² − ${a * a}`,
+        hint: `Write ${m * m}x² as (${m}x)² and ${a * a} as ${a}².`,
+        helpSteps: [
+          `Rewrite as squares: <strong>(${m}x)² − ${a}²</strong>.`,
+          `Factorise: <strong>(${m}x + ${a})(${m}x − ${a})</strong>.`
+        ],
+        accepted: [`(${m}x+${a})(${m}x-${a})`, `(${m}x-${a})(${m}x+${a})`],
+        displayAnswer: `(${m}x + ${a})(${m}x − ${a})`,
+        explanation: `(${m}x)² − ${a}² = (${m}x + ${a})(${m}x − ${a}).`
+      };
+    } else if (diff === "hard") {
+      const k = pickRandom([2, 3, 5]);
+      const a = pickRandom([2, 3, 4, 5]);
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Factorising Quadratics (Difference of Two Squares)",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`${k}x² − ${k * a * a}`),
+        question: `Factorise COMPLETELY (take out the common factor first, then use difference of two squares):  ${k}x² − ${k * a * a}`,
+        hint: `Both terms divide by ${k}! Factor out ${k} first to get ${k}(x² − ${a * a}).`,
+        helpSteps: [
+          `Take out common factor ${k}: <strong>${k}(x² − ${a * a})</strong>.`,
+          `Apply difference of two squares to x² − ${a * a}: <strong>${k}(x + ${a})(x − ${a})</strong>.`
+        ],
+        accepted: [`${k}(x+${a})(x-${a})`, `${k}(x-${a})(x+${a})`],
+        displayAnswer: `${k}(x + ${a})(x − ${a})`,
+        explanation: `${k}x² − ${k * a * a} = ${k}(x² − ${a * a}) = ${k}(x + ${a})(x − ${a}).`
+      };
+    } else {
+      // EXTREME: Compound bracket difference of two squares: (2x + b)² - (x - c)² simplified
+      const b = randInt(3, 6);
+      const c = randInt(1, 3);
+      // (2x + b + x - c)(2x + b - x + c) = (3x + (b - c))(x + (b + c))
+      const p1 = b - c;
+      const p2 = b + c;
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Factorising Quadratics (Difference of Two Squares)",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`(2x + ${b})² − (x − ${c})²`),
+        question: `Factorise and simplify fully using A² − B² = (A + B)(A − B):  (2x + ${b})² − (x − ${c})²`,
+        hint: `Let A = (2x + ${b}) and B = (x − ${c}). Be super careful with the double minus in A − B!`,
+        helpSteps: [
+          `A + B = (2x + ${b}) + (x − ${c}) = <strong>3x + ${p1}</strong>.`,
+          `A − B = (2x + ${b}) − (x − ${c}) = 2x + ${b} − x + ${c} = <strong>x + ${p2}</strong>.`,
+          `Factored form: <strong>(3x + ${p1})(x + ${p2})</strong>.`
+        ],
+        accepted: [`(3x+${p1})(x+${p2})`, `(x+${p2})(3x+${p1})`],
+        displayAnswer: `(3x + ${p1})(x + ${p2})`,
+        explanation: `[(2x + ${b}) + (x − ${c})][(2x + ${b}) − (x − ${c})] = (3x + ${p1})(x + ${p2}).`
+      };
+    }
+  },
+
+  // 3. [Autumn 1] Inequalities
+  (diff) => {
+    if (diff === "easy") {
+      const a = randInt(3, 6);
+      const x = randInt(3, 9);
+      const b = randInt(4, 15);
+      const rhs = a * x - b;
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Inequalities",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`${a}x − ${b} > ${rhs}`),
+        question: `Solve the inequality:  ${a}x − ${b} > ${rhs}`,
+        hint: `Add ${b} to both sides, then divide by ${a}.`,
+        helpSteps: [
+          `Add ${b}: <strong>${a}x > ${rhs + b}</strong>.`,
+          `Divide by ${a}: <strong>x > ${x}</strong>.`
+        ],
+        accepted: [`x>${x}`],
+        displayAnswer: `x > ${x}`,
+        explanation: `${a}x > ${rhs + b} ⇒ x > ${x}.`
+      };
+    } else if (diff === "mid") {
+      const a = randInt(2, 5);
+      const x = randInt(2, 8);
+      const lo = randInt(3, 12);
+      const hi = a * x + lo;
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Inequalities",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`${lo} ≤ ${a}x + ${lo - a} < ${hi}`),
+        question: `Solve the double inequality:  ${lo} ≤ ${a}x + ${lo - a} < ${hi}`,
+        hint: `Subtract ${lo - a} from ALL THREE parts, then divide all three parts by ${a}.`,
+        helpSteps: [
+          `Subtract ${lo - a} from each section: <strong>${a} ≤ ${a}x < ${hi - (lo - a)}</strong>.`,
+          `Divide by ${a}: <strong>1 ≤ x < ${x + 1}</strong>.`
+        ],
+        accepted: [`1<=x<${x + 1}`, `1≤x<${x + 1}`],
+        displayAnswer: `1 ≤ x < ${x + 1}`,
+        explanation: `Subtracting ${lo - a} gives ${a} ≤ ${a}x < ${a * (x + 1)}, dividing by ${a} gives 1 ≤ x < ${x + 1}.`
+      };
+    } else if (diff === "hard") {
+      const a = randInt(3, 6);
+      const x = randInt(2, 7);
+      const start = randInt(18, 30);
+      const rhs = start - a * x;
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Inequalities",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`${start} − ${a}x ≥ ${rhs}`),
+        question: `Solve the inequality carefully (remember what happens when dividing by a negative!):  ${start} − ${a}x ≥ ${rhs}`,
+        hint: "When you multiply or divide an inequality by a negative number, you MUST flip the inequality sign!",
+        helpSteps: [
+          `Subtract ${start} from both sides: <strong>−${a}x ≥ ${rhs - start}</strong>.`,
+          `Divide by −${a} and FLIP ≥ to ≤: <strong>x ≤ ${x}</strong>.`
+        ],
+        accepted: [`x<=${x}`, `x≤${x}`],
+        displayAnswer: `x ≤ ${x}`,
+        explanation: `−${a}x ≥ −${a * x} ⇒ dividing by −${a} flips the sign to give x ≤ ${x}.`
+      };
+    } else {
+      // EXTREME: Quadratic inequality x² - (r1+r2)x + r1*r2 < 0
+      const r1 = -randInt(2, 5);
+      const r2 = randInt(3, 7);
+      const b = -(r1 + r2);
+      const c = r1 * r2;
+      const bStr = b === 0 ? "" : (b > 0 ? `+ ${b}x ` : `− ${Math.abs(b)}x `);
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Inequalities",
+        type: "input",
+        unit: "(e.g. -3 < x < 5)",
+        diagram: makeEquationBanner(`x² ${bStr}− ${Math.abs(c)} < 0`),
+        question: `Solve the quadratic inequality:  x² ${bStr}− ${Math.abs(c)} < 0`,
+        hint: `Factorise (x + ${Math.abs(r1)})(x − ${r2}) = 0 to find the critical roots, then sketch a U-shaped parabola to see where it lies BELOW the x-axis (< 0).`,
+        helpSteps: [
+          `Factorise: <strong>(x + ${Math.abs(r1)})(x − ${r2}) = 0</strong> → critical values <strong>x = ${r1}</strong> and <strong>x = ${r2}</strong>.`,
+          `Since it is a positive U-curve and we want <strong>< 0</strong>, x lies strictly between the roots: <strong>${r1} < x < ${r2}</strong>.`
+        ],
+        accepted: [`${r1}<x<${r2}`],
+        displayAnswer: `${r1} < x < ${r2}`,
+        explanation: `Roots are ${r1} and ${r2}; the U-shaped parabola is below zero between the roots: ${r1} < x < ${r2}.`
+      };
+    }
+  },
+
+  // 4. [Autumn 1] Reciprocal & Exponential Graphs
+  (diff) => {
+    if (diff === "easy") {
+      const k = pickRandom([6, 8, 12, 16, 20]);
+      const x = pickRandom([2, 4]);
+      const y = k / x;
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Reciprocal & Exponential Graphs",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`y = ${k} / x`, `Find y when x = ${x}`),
+        question: `A reciprocal graph has equation y = ${k}/x. Calculate the y-coordinate when x = ${x}.`,
+        hint: `Substitute x = ${x} directly into ${k} ÷ x.`,
+        helpSteps: [`Substitute x = ${x}: <strong>y = ${k} ÷ ${x} = ${y}</strong>.`],
+        accepted: [String(y), `y=${y}`],
+        displayAnswer: String(y),
+        explanation: `y = ${k} ÷ ${x} = ${y}.`
+      };
+    } else if (diff === "mid") {
+      const opts = [
+        "Reciprocal graph (hyperbola with two branches in opposite quadrants)",
+        "Exponential growth curve (rapidly rising above the x-axis)",
+        "Quadratic parabola (U-shaped curve)",
+        "Straight line with negative gradient"
+      ];
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Reciprocal & Exponential Graphs",
+        type: "mcq",
+        diagram: `<svg width="340" height="150" viewBox="0 0 340 150">
+          <line x1="170" y1="12" x2="170" y2="138" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="30" y1="75" x2="310" y2="75" stroke="#64748b" stroke-width="1.5"/>
+          <path d="M 182,18 Q 190,66 295,69" fill="none" stroke="#1e40af" stroke-width="3"/>
+          <path d="M 158,132 Q 150,84 45,81" fill="none" stroke="#1e40af" stroke-width="3"/>
+          <text x="255" y="55" font-size="13" font-weight="bold" fill="#1e40af">y = k / x</text>
+        </svg>`,
+        question: `Which description matches the graph shown above (with asymptotes along the x-axis and y-axis)?`,
+        hint: "Notice it never touches x = 0 or y = 0 and has two symmetrical branches.",
+        helpSteps: [
+          "Graphs of the form <strong>y = k/x</strong> are <strong>reciprocal graphs</strong>.",
+          "They form a hyperbola with two branches that approach but never touch the axes."
+        ],
+        options: opts,
+        answerIndex: 0,
+        explanation: `y = k/x produces a reciprocal hyperbola with asymptotes at x = 0 and y = 0.`
+      };
+    } else if (diff === "hard") {
+      const k = randInt(2, 7);
+      const a = pickRandom([2, 3, 4]);
+      const p = pickRandom([2, 3]);
+      const y2 = k * (a ** p);
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Reciprocal & Exponential Graphs",
+        type: "input",
+        unit: "a =",
+        diagram: makeEquationBanner(`y = k · aˣ   passes through (0, ${k}) and (${p}, ${y2})`),
+        question: `An exponential curve y = k · aˣ passes through (0, ${k}) and (${p}, ${y2}). Find the value of a.`,
+        hint: `At x = 0, a⁰ = 1 so k = ${k}. Then substitute x = ${p}, y = ${y2} into y = ${k} · aˣ.`,
+        helpSteps: [
+          `Using (0, ${k}): <strong>${k} = k · a⁰</strong> → <strong>k = ${k}</strong>.`,
+          `Using (${p}, ${y2}): <strong>${y2} = ${k} · a^${p}</strong> → <strong>a^${p} = ${y2 / k}</strong>.`,
+          `Take the ${p === 2 ? "square" : "cube"} root: <strong>a = ${a}</strong>.`
+        ],
+        accepted: [String(a), `a=${a}`],
+        displayAnswer: `a = ${a}`,
+        explanation: `k = ${k}, so ${k} · a^${p} = ${y2} ⇒ a^${p} = ${a ** p} ⇒ a = ${a}.`
+      };
+    } else {
+      // EXTREME: Exponential curve given TWO non-zero points (x1, y1) and (x2, y2), find y at x3
+      const k = randInt(2, 5);
+      const a = pickRandom([2, 3]);
+      const x1 = 2;
+      const x2 = 4;
+      const y1 = k * (a ** x1);
+      const y2 = k * (a ** x2);
+      const y0 = k;
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Reciprocal & Exponential Graphs",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`y = k · aˣ   passes through (${x1}, ${y1}) and (${x2}, ${y2})`, `Find the y-intercept (when x = 0)`),
+        question: `An exponential curve y = k · aˣ (where a > 0) passes through (${x1}, ${y1}) and (${x2}, ${y2}). Find the y-coordinate where the curve crosses the y-axis.`,
+        hint: `Divide the two equations: (k · a^${x2}) ÷ (k · a^${x1}) = ${y2} ÷ ${y1} ⇒ a² = ${a * a}. Then find k!`,
+        helpSteps: [
+          `Divide equations: <strong>a^(${x2} − ${x1}) = ${y2} ÷ ${y1} = ${a * a}</strong> → <strong>a = ${a}</strong>.`,
+          `Substitute a = ${a} into k · ${a}² = ${y1}: <strong>k = ${y1} ÷ ${a * a} = ${y0}</strong>.`,
+          `At the y-axis (x = 0), y = k · a⁰ = <strong>${y0}</strong>.`
+        ],
+        accepted: [String(y0), `y=${y0}`, `(0,${y0})`],
+        displayAnswer: String(y0),
+        explanation: `Dividing gives a² = ${a * a} ⇒ a = ${a}; substituting back gives k = ${y0}, so the y-intercept is ${y0}.`
+      };
+    }
+  },
+
+  // 5. [Autumn 1] Fractional & Negative Indices
+  (diff) => {
+    if (diff === "easy") {
+      const base = pickRandom([2, 3, 4, 5]);
+      const pow = pickRandom([2, 3]);
+      const val = base ** pow;
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Fractional & Negative Indices",
+        type: "input",
+        unit: "(as a fraction)",
+        diagram: makeEquationBanner(`${base}⁻${pow === 2 ? "²" : "³"}`),
+        question: `Evaluate ${base}^(−${pow}) as an exact fraction.`,
+        hint: `A negative power means "1 over": a^(−n) = 1 / aⁿ.`,
+        helpSteps: [
+          `Rewrite using a^(−n) = 1/aⁿ: <strong>1 / ${base}^${pow}</strong>.`,
+          `Calculate ${base}^${pow} = ${val}: <strong>1/${val}</strong>.`
+        ],
+        accepted: [`1/${val}`],
+        displayAnswer: `1/${val}`,
+        explanation: `${base}^(−${pow}) = 1 / ${base}^${pow} = 1/${val}.`
+      };
+    } else if (diff === "mid") {
+      const root = pickRandom([2, 3, 4, 5]);
+      const base = root ** 3;
+      const topPow = pickRandom([2, 4]);
+      const ans = root ** topPow;
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Fractional & Negative Indices",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`${base}^(${topPow}/3)`),
+        question: `Evaluate ${base}^(${topPow}/3) without a calculator.`,
+        hint: `Take the cube root of ${base} first (denominator 3), then raise to the power of ${topPow}.`,
+        helpSteps: [
+          `Cube root of ${base}: <strong>∛${base} = ${root}</strong>.`,
+          `Raise to power ${topPow}: <strong>${root}^${topPow} = ${ans}</strong>.`
+        ],
+        accepted: [String(ans)],
+        displayAnswer: String(ans),
+        explanation: `(∛${base})^${topPow} = ${root}^${topPow} = ${ans}.`
+      };
+    } else if (diff === "hard") {
+      const sets = [
+        ["27/64", "−2/3", "16/9"],
+        ["8/27", "−2/3", "9/4"],
+        ["9/25", "−1/2", "5/3"],
+        ["16/81", "−3/4", "27/8"],
+        ["4/49", "−1/2", "7/2"]
+      ];
+      const [frac, exp, ans] = pickRandom(sets);
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Fractional & Negative Indices",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`(${frac})^(${exp})`),
+        question: `Evaluate (${frac})^(${exp}) as an exact fraction (e.g. 3/4).`,
+        hint: "Step 1: Flip the fraction to remove the minus sign. Step 2: Apply the fractional root and power!",
+        helpSteps: [
+          `Negative sign flips the fraction (${frac} becomes its reciprocal).`,
+          `Apply the denominator root first, then raise numerator and denominator to the numerator power: <strong>${ans}</strong>.`
+        ],
+        accepted: [ans],
+        displayAnswer: ans,
+        explanation: `Flipping for the negative index and applying the fractional power gives ${ans}.`
+      };
+    } else {
+      // EXTREME: Solve for x by converting all terms to base 2 or base 3
+      const variants = [
+        { eq: "8^(x + 1) = 4^(2x − 1)", base: 2, p1: 3, p2: 2, ans: "5", steps: ["Write as powers of 2: <strong>(2³)^(x + 1) = (2²)^(2x − 1)</strong>.", "Multiply powers: <strong>3(x + 1) = 2(2x − 1)</strong> → <strong>3x + 3 = 4x − 2</strong>.", "Solve: <strong>x = 5</strong>."] },
+        { eq: "27^(x − 1) = 9^(2x − 3)", base: 3, p1: 3, p2: 2, ans: "3", steps: ["Write as powers of 3: <strong>(3³)^(x − 1) = (3²)^(2x − 3)</strong>.", "Equate indices: <strong>3x − 3 = 4x − 6</strong>.", "Solve: <strong>x = 3</strong>."] },
+        { eq: "16^(x − 1) = 8^(x + 2)", base: 2, p1: 4, p2: 3, ans: "10", steps: ["Write as powers of 2: <strong>(2⁴)^(x − 1) = (2³)^(x + 2)</strong>.", "Equate indices: <strong>4x − 4 = 3x + 6</strong>.", "Solve: <strong>x = 10</strong>."] },
+        { eq: "25^(2x − 1) = 125^(x + 1)", base: 5, p1: 2, p2: 3, ans: "5", steps: ["Write as powers of 5: <strong>(5²)^(2x − 1) = (5³)^(x + 1)</strong>.", "Equate indices: <strong>4x − 2 = 3x + 3</strong>.", "Solve: <strong>x = 5</strong>."] }
+      ];
+      const v = pickRandom(variants);
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Fractional & Negative Indices",
+        type: "input",
+        unit: "x =",
+        diagram: makeEquationBanner(v.eq),
+        question: `Solve the exponential index equation for x:  ${v.eq}`,
+        hint: `Rewrite both bases as powers of ${v.base}, apply (aᵐ)ⁿ = aᵐⁿ, and equate the exponents!`,
+        helpSteps: v.steps,
+        accepted: [v.ans, `x=${v.ans}`],
+        displayAnswer: `x = ${v.ans}`,
+        explanation: `Rewriting both sides in base ${v.base} and equating indices gives x = ${v.ans}.`
+      };
+    }
+  },
+
+  // 6. [Autumn 1] Surds
+  (diff) => {
+    if (diff === "easy") {
+      const sq = pickRandom([4, 9, 16, 25, 36]);
+      const rem = pickRandom([2, 3, 5, 7]);
+      const n = sq * rem;
+      const k = Math.sqrt(sq);
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Surds",
+        type: "input",
+        unit: "(write √ as sqrt, e.g. 3sqrt(2))",
+        diagram: makeEquationBanner(`Simplify:  √${n}`),
+        question: `Simplify √${n} into the form a√b (you can type sqrt(${rem}) or √${rem}).`,
+        hint: `Find the largest square factor of ${n} (which is ${sq}).`,
+        helpSteps: [
+          `Split into factors: <strong>√${n} = √(${sq} × ${rem}) = √${sq} × √${rem}</strong>.`,
+          `Simplify √${sq} = ${k}: <strong>${k}√${rem}</strong>.`
+        ],
+        accepted: [`${k}√${rem}`, `${k}sqrt(${rem})`, `${k}sqrt${rem}`],
+        displayAnswer: `${k}√${rem}`,
+        explanation: `√${n} = √(${sq} × ${rem}) = ${k}√${rem}.`
+      };
+    } else if (diff === "mid") {
+      const a = randInt(2, 5);
+      const b = randInt(2, 5);
+      const s = pickRandom([2, 3, 5, 7]);
+      const ans = a * b * s;
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Surds",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`${a}√${s} × ${b}√${s}`),
+        question: `Simplify fully:  ${a}√${s} × ${b}√${s}`,
+        hint: `Multiply the whole numbers (${a} × ${b}) and remember √${s} × √${s} = ${s}.`,
+        helpSteps: [
+          `Multiply integers: <strong>${a} × ${b} = ${a * b}</strong>.`,
+          `Multiply surds: <strong>√${s} × √${s} = ${s}</strong>.`,
+          `Total: <strong>${a * b} × ${s} = ${ans}</strong>.`
+        ],
+        accepted: [String(ans)],
+        displayAnswer: String(ans),
+        explanation: `${a} × ${b} × (√${s})² = ${a * b} × ${s} = ${ans}.`
+      };
+    } else if (diff === "hard") {
+      const mode = pickRandom(["diffSquares", "squareBracket"]);
+      if (mode === "diffSquares") {
+        const a = randInt(3, 7);
+        const s = pickRandom([2, 3, 5, 6, 7]);
+        const ans = a * a - s;
+        return {
+          term: "Autumn 1",
+          topic: "[Autumn 1] Surds",
+          type: "input",
+          unit: "",
+          diagram: makeEquationBanner(`(${a} + √${s})(${a} − √${s})`),
+          question: `Expand and simplify (${a} + √${s})(${a} − √${s}).`,
+          hint: `The middle surd terms cancel out! Use a² − (√b)² = a² − b.`,
+          helpSteps: [
+            `Expand: <strong>${a}² − ${a}√${s} + ${a}√${s} − (√${s})²</strong>.`,
+            `Simplify: <strong>${a * a} − ${s} = ${ans}</strong>.`
+          ],
+          accepted: [String(ans)],
+          displayAnswer: String(ans),
+          explanation: `${a}² − (√${s})² = ${a * a} − ${s} = ${ans}.`
+        };
+      } else {
+        const a = randInt(2, 5);
+        const s = pickRandom([2, 3, 5]);
+        const intPart = a * a + s;
+        const surdCoeff = 2 * a;
+        return {
+          term: "Autumn 1",
+          topic: "[Autumn 1] Surds",
+          type: "input",
+          unit: "(e.g. 7 + 4sqrt(3))",
+          diagram: makeEquationBanner(`(${a} + √${s})²`),
+          question: `Expand and simplify (${a} + √${s})² into the form a + b√${s}.`,
+          hint: `Write as (${a} + √${s})(${a} + √${s}) and expand all 4 terms.`,
+          helpSteps: [
+            `Expand: <strong>${a}² + ${a}√${s} + ${a}√${s} + (√${s})²</strong>.`,
+            `Combine integer and surd parts: <strong>${a * a} + ${s} + ${surdCoeff}√${s} = ${intPart} + ${surdCoeff}√${s}</strong>.`
+          ],
+          accepted: [`${intPart}+${surdCoeff}√${s}`, `${intPart}+${surdCoeff}sqrt(${s})`, `${intPart}+${surdCoeff}sqrt${s}`],
+          displayAnswer: `${intPart} + ${surdCoeff}√${s}`,
+          explanation: `${a * a} + 2(${a})√${s} + ${s} = ${intPart} + ${surdCoeff}√${s}.`
+        };
+      }
+    } else {
+      // EXTREME: Rationalising a two-term conjugate denominator
+      const sets = [
+        { expr: "14 / (3 + √2)", num: 14, a: 3, s: 2, ans: "6 - 2sqrt(2)", acc: ["6-2√2", "6-2sqrt(2)", "6-2sqrt2"], steps: ["Multiply top and bottom by the conjugate <strong>(3 − √2)</strong>.", "Denominator = 3² − (√2)² = 9 − 2 = <strong>7</strong>.", "Numerator = 14(3 − √2). Divide by 7: <strong>2(3 − √2) = 6 − 2√2</strong>."] },
+        { expr: "10 / (√7 − √2)", num: 10, a: 7, s: 2, ans: "2sqrt(7) + 2sqrt(2)", acc: ["2√7+2√2", "2sqrt(7)+2sqrt(2)", "2sqrt7+2sqrt2", "2√2+2√7", "2sqrt(2)+2sqrt(7)"], steps: ["Multiply top and bottom by <strong>(√7 + √2)</strong>.", "Denominator = (√7)² − (√2)² = 7 − 2 = <strong>5</strong>.", "Divide 10(√7 + √2) by 5: <strong>2√7 + 2√2</strong>."] },
+        { expr: "12 / (4 − √10)", num: 12, a: 4, s: 10, ans: "8 + 2sqrt(10)", acc: ["8+2√10", "8+2sqrt(10)", "8+2sqrt10"], steps: ["Multiply top and bottom by <strong>(4 + √10)</strong>.", "Denominator = 4² − (√10)² = 16 − 10 = <strong>6</strong>.", "Divide 12(4 + √10) by 6: <strong>2(4 + √10) = 8 + 2√10</strong>."] },
+        { expr: "(6 + √5) / (3 − √5)", num: 1, a: 3, s: 5, ans: "(23 + 9sqrt(5))/4", acc: ["(23+9√5)/4", "(23+9sqrt(5))/4", "(23+9sqrt5)/4"], steps: ["Multiply top and bottom by <strong>(3 + √5)</strong>.", "Denominator = 3² − (√5)² = 9 − 5 = <strong>4</strong>.", "Numerator = (6 + √5)(3 + √5) = 18 + 6√5 + 3√5 + 5 = <strong>23 + 9√5</strong> → <strong>(23 + 9√5)/4</strong>."] }
+      ];
+      const item = pickRandom(sets);
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Surds",
+        type: "input",
+        unit: "(write √ as sqrt)",
+        diagram: makeEquationBanner(`Rationalise the denominator:   ${item.expr}`),
+        question: `Rationalise the denominator and simplify completely:  ${item.expr}`,
+        hint: "Multiply numerator and denominator by the conjugate of the denominator (flip the + or − sign between the two terms)!",
+        helpSteps: item.steps,
+        accepted: item.acc,
+        displayAnswer: item.ans.replace(/sqrt\((\d+)\)/g, "√$1"),
+        explanation: `Multiplying by the conjugate rationalises the denominator to give ${item.ans.replace(/sqrt\((\d+)\)/g, "√$1")}.`
+      };
+    }
+  },
+
+  // 7. [Autumn 1] Standard Form
+  (diff) => {
+    if (diff === "easy") {
+      const d1 = randInt(2, 8);
+      const d2 = randInt(1, 9);
+      const p = randInt(4, 7);
+      const num = (d1 * 10 + d2) * (10 ** (p - 1));
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Standard Form",
+        type: "input",
+        unit: "(e.g. 4.5*10^5)",
+        diagram: makeEquationBanner(`Write ${num.toLocaleString()} in standard form`),
+        question: `Convert ${num.toLocaleString()} into standard form A × 10ⁿ (type as ${d1}.${d2}*10^${p} or ${d1}.${d2}×10^${p}).`,
+        hint: `Place the decimal point after the first non-zero digit (${d1}.${d2}) and count how many places it moved.`,
+        helpSteps: [
+          `Number between 1 and 10: <strong>${d1}.${d2}</strong>.`,
+          `Decimal point moves <strong>${p} places</strong>: <strong>${d1}.${d2} × 10^${p}</strong>.`
+        ],
+        accepted: [`${d1}.${d2}*10^${p}`, `${d1}.${d2}×10^${p}`, `${d1}.${d2}x10^${p}`],
+        displayAnswer: `${d1}.${d2} × 10^${p}`,
+        explanation: `${num.toLocaleString()} = ${d1}.${d2} × 10^${p}.`
+      };
+    } else if (diff === "mid") {
+      const a = pickRandom([3, 4, 5, 6]);
+      const b = pickRandom([4, 5, 7, 8]);
+      const p1 = randInt(3, 6);
+      const p2 = randInt(2, 5);
+      const prod = a * b;
+      const coeff = (prod / 10).toFixed(1);
+      const pow = p1 + p2 + 1;
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Standard Form",
+        type: "input",
+        unit: "(e.g. 2.4*10^8)",
+        diagram: makeEquationBanner(`(${a} × 10^${p1}) × (${b} × 10^${p2})`),
+        question: `Calculate (${a} × 10^${p1}) × (${b} × 10^${p2}). Give your answer in standard form.`,
+        hint: `Multiply ${a} × ${b} = ${prod} and add powers (${p1} + ${p2}), then adjust because ${prod} ≥ 10!`,
+        helpSteps: [
+          `Multiply numbers and add powers: <strong>${prod} × 10^${p1 + p2}</strong>.`,
+          `Adjust ${prod} to ${coeff} × 10¹: <strong>${coeff} × 10^${pow}</strong>.`
+        ],
+        accepted: [`${coeff}*10^${pow}`, `${coeff}×10^${pow}`, `${coeff}x10^${pow}`],
+        displayAnswer: `${coeff} × 10^${pow}`,
+        explanation: `${prod} × 10^${p1 + p2} = ${coeff} × 10^${pow}.`
+      };
+    } else if (diff === "hard") {
+      const a = randInt(4, 8);
+      const b = randInt(2, 7);
+      const p = randInt(5, 8);
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Standard Form",
+        type: "input",
+        unit: "(e.g. 4.5×10^6)",
+        diagram: makeEquationBanner(`(${a} × 10^${p}) + (${b} × 10^${p - 1})`),
+        question: `Work out without a calculator. Give your answer in standard form (e.g. 4.5×10^6).`,
+        hint: `Match the powers of 10 first: rewrite ${b} × 10^${p - 1} as 0.${b} × 10^${p}!`,
+        helpSteps: [
+          `Convert to the same power: <strong>${b} × 10^${p - 1} = 0.${b} × 10^${p}</strong>.`,
+          `Add the coefficients: <strong>(${a} + 0.${b}) × 10^${p} = ${a}.${b} × 10^${p}</strong>.`
+        ],
+        accepted: [`${a}.${b}*10^${p}`, `${a}.${b}×10^${p}`, `${a}.${b}x10^${p}`],
+        displayAnswer: `${a}.${b} × 10^${p}`,
+        explanation: `${a} × 10^${p} + 0.${b} × 10^${p} = ${a}.${b} × 10^${p}.`
+      };
+    } else {
+      // EXTREME: Negative powers subtraction + division in standard form
+      const p = randInt(4, 7);
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Standard Form",
+        type: "input",
+        unit: "(e.g. 2.5*10^2)",
+        diagram: makeEquationBanner(`[(4.2 × 10^−${p}) − (2 × 10^−${p + 1})] ÷ (8 × 10^−${p + 2})`),
+        question: `Evaluate [(4.2 × 10^−${p}) − (2 × 10^−${p + 1})] ÷ (8 × 10^−${p + 2}). Give your answer in standard form.`,
+        hint: `First rewrite 2 × 10^−${p + 1} as 0.2 × 10^−${p} so you can subtract inside the bracket, then divide 4 ÷ 8 = 0.5 and subtract indices!`,
+        helpSteps: [
+          `Top bracket: <strong>(4.2 − 0.2) × 10^−${p} = 4 × 10^−${p}</strong>.`,
+          `Divide by (8 × 10^−${p + 2}): <strong>(4 ÷ 8) × 10^(−${p} − (−${p + 2})) = 0.5 × 10²</strong>.`,
+          `Adjust into standard form: <strong>5 × 10¹</strong> (or 5 × 10^1).`
+        ],
+        accepted: [`5*10^1`, `5×10^1`, `5x10^1`, `5.0*10^1`, `5.0×10^1`],
+        displayAnswer: `5 × 10^1`,
+        explanation: `(4 × 10^−${p}) ÷ (8 × 10^−${p + 2}) = 0.5 × 10² = 5 × 10^1.`
+      };
+    }
+  },
+
+  // 8. [Autumn 1] Algebraic Fractions
+  (diff) => {
+    if (diff === "easy") {
+      const a = randInt(2, 5);
+      const b = randInt(2, 5);
+      const n1 = randInt(2, 6);
+      const n2 = randInt(1, 5);
+      const num = n1 * b + n2 * a;
+      const den = a * b;
+      const g = gcd(num, den);
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Algebraic Fractions",
+        type: "input",
+        unit: "(e.g. 11x/12)",
+        diagram: makeEquationBanner(`${n1}x / ${a}   +   ${n2}x / ${b}`),
+        question: `Simplify into a single fraction:  ${n1}x/${a} + ${n2}x/${b}`,
+        hint: `Find a common denominator (${den}), rewrite both fractions, and add the numerators.`,
+        helpSteps: [
+          `Common denominator = <strong>${den}</strong>.`,
+          `Add numerators: <strong>(${n1 * b}x + ${n2 * a}x)/${den} = ${num / g}x/${den / g}</strong>.`
+        ],
+        accepted: [`${num / g}x/${den / g}`, `${num}x/${den}`],
+        displayAnswer: `${num / g}x/${den / g}`,
+        explanation: `(${n1 * b}x + ${n2 * a}x)/${den} = ${num / g}x/${den / g}.`
+      };
+    } else if (diff === "mid") {
+      const k = randInt(2, 6);
+      const m = randInt(2, 5);
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Algebraic Fractions",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`(x² − ${k * k}) / (${m}x + ${m * k})`),
+        question: `Simplify fully by factorising numerator and denominator:  (x² − ${k * k}) / (${m}x + ${m * k})`,
+        hint: `Factorise the top with difference of two squares and factor out ${m} from the bottom.`,
+        helpSteps: [
+          `Top: <strong>(x + ${k})(x − ${k})</strong>; Bottom: <strong>${m}(x + ${k})</strong>.`,
+          `Cancel (x + ${k}): <strong>(x − ${k})/${m}</strong>.`
+        ],
+        accepted: [`(x-${k})/${m}`],
+        displayAnswer: `(x − ${k})/${m}`,
+        explanation: `[(x + ${k})(x − ${k})] / [${m}(x + ${k})] = (x − ${k})/${m}.`
+      };
+    } else if (diff === "hard") {
+      const a = randInt(2, 4);
+      const b = randInt(1, 3);
+      const p = randInt(1, 3);
+      const q = p + randInt(2, 4);
+      const topX = a + b;
+      const topC = a * q + b * p;
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Algebraic Fractions",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`${a}/(x + ${p}) + ${b}/(x + ${q})`),
+        question: `Combine into a single fraction in the form (ax + b)/((x + ${p})(x + ${q})).`,
+        hint: `Cross-multiply over the common denominator (x + ${p})(x + ${q}), then expand and simplify the top.`,
+        helpSteps: [
+          `Numerator = <strong>${a}(x + ${q}) + ${b}(x + ${p})</strong>.`,
+          `Expand & simplify: <strong>${a}x + ${a * q} + ${b}x + ${b * p} = ${topX}x + ${topC}</strong>.`,
+          `Result: <strong>(${topX}x + ${topC})/((x + ${p})(x + ${q}))</strong>.`
+        ],
+        accepted: [
+          `(${topX}x+${topC})/((x+${p})(x+${q}))`,
+          `(${topX}x+${topC})/((x+${q})(x+${p}))`,
+          `(${topX}x+${topC})/(x+${p})(x+${q})`,
+          `(${topX}x+${topC})/(x+${q})(x+${p})`
+        ],
+        displayAnswer: `(${topX}x + ${topC})/((x + ${p})(x + ${q}))`,
+        explanation: `[${a}(x + ${q}) + ${b}(x + ${p})] / ((x + ${p})(x + ${q})) = (${topX}x + ${topC})/((x + ${p})(x + ${q})).`
+      };
+    } else {
+      // EXTREME: Simplify quadratic over difference-of-two-squares quadratic: (2x² + (2b - a)x - ab) / (4x² - a²) -> (x + b)/(2x + a)
+      const a = pickRandom([1, 3, 5]);
+      const b = randInt(2, 5);
+      const midCoeff = 2 * b - a;
+      const constTerm = a * b;
+      const midStr = midCoeff === 0 ? "" : (midCoeff > 0 ? `+ ${midCoeff}x ` : `− ${Math.abs(midCoeff)}x `);
+      return {
+        term: "Autumn 1",
+        topic: "[Autumn 1] Algebraic Fractions",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`(2x² ${midStr}− ${constTerm}) / (4x² − ${a * a})`),
+        question: `Factorise both numerator and denominator to simplify completely:  (2x² ${midStr}− ${constTerm}) / (4x² − ${a * a})`,
+        hint: `The denominator is a difference of two squares: (2x + ${a})(2x − ${a}). Factorise the top quadratic so one bracket cancels!`,
+        helpSteps: [
+          `Numerator: <strong>(2x − ${a})(x + ${b})</strong>.`,
+          `Denominator: <strong>(2x + ${a})(2x − ${a})</strong>.`,
+          `Cancel (2x − ${a}): <strong>(x + ${b})/(2x + ${a})</strong>.`
+        ],
+        accepted: [`(x+${b})/(2x+${a})`],
+        displayAnswer: `(x + ${b})/(2x + ${a})`,
+        explanation: `[(2x − ${a})(x + ${b})] / [(2x + ${a})(2x − ${a})] = (x + ${b})/(2x + ${a}).`
+      };
+    }
+  },
+
+  // 9. [Autumn 2] Recurring Decimals to Fractions
+  (diff) => {
+    if (diff === "easy") {
+      const d = pickRandom([1, 2, 4, 5, 7, 8]);
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Recurring Decimals to Fractions",
+        type: "input",
+        unit: "(simplest fraction)",
+        diagram: makeEquationBanner(`0.${d}̇   (${d}.${d}${d}${d}... ÷ 10)`),
+        question: `Convert the recurring decimal 0.${d}̇ (0.${d}${d}${d}...) into a fraction in its simplest form.`,
+        hint: `Let x = 0.${d}${d}${d}..., then 10x = ${d}.${d}${d}${d}... Subtract x from 10x!`,
+        helpSteps: [
+          `<strong>10x − x = ${d}</strong> → <strong>9x = ${d}</strong>.`,
+          `Divide by 9: <strong>x = ${d}/9</strong>.`
+        ],
+        accepted: [`${d}/9`],
+        displayAnswer: `${d}/9`,
+        explanation: `9x = ${d} ⇒ x = ${d}/9.`
+      };
+    } else if (diff === "mid") {
+      const sets = [
+        ["0.1̇2̇", "0.121212...", "4/33"],
+        ["0.2̇7̇", "0.272727...", "3/11"],
+        ["0.4̇5̇", "0.454545...", "5/11"],
+        ["0.6̇3̇", "0.636363...", "7/11"],
+        ["0.1̇8̇", "0.181818...", "2/11"]
+      ];
+      const [dotForm, decForm, ans] = pickRandom(sets);
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Recurring Decimals to Fractions",
+        type: "input",
+        unit: "(simplest fraction)",
+        diagram: makeEquationBanner(`${dotForm}   (${decForm})`),
+        question: `Convert ${dotForm} (${decForm}) into a fraction in its simplest form.`,
+        hint: "Because two digits repeat, multiply x by 100, then subtract x to get 99x.",
+        helpSteps: [
+          `Multiply by 100 and subtract x: <strong>99x = ${decForm.slice(2, 4)}</strong>.`,
+          `Simplify ${decForm.slice(2, 4)}/99: <strong>${ans}</strong>.`
+        ],
+        accepted: [ans],
+        displayAnswer: ans,
+        explanation: `${decForm.slice(2, 4)}/99 simplifies to ${ans}.`
+      };
+    } else if (diff === "hard") {
+      const sets = [
+        ["0.24̇", "0.2444...", "22/90", "11/45"],
+        ["0.16̇", "0.1666...", "15/90", "1/6"],
+        ["0.38̇", "0.3888...", "35/90", "7/18"],
+        ["0.41̇", "0.4111...", "37/90", "37/90"],
+        ["0.53̇", "0.5333...", "48/90", "8/15"]
+      ];
+      const [dotForm, decForm, rawFrac, ans] = pickRandom(sets);
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Recurring Decimals to Fractions",
+        type: "input",
+        unit: "(simplest fraction)",
+        diagram: makeEquationBanner(`${dotForm}   (${decForm})`),
+        question: `Only the last digit recurs! Convert ${dotForm} into a fraction in its simplest form.`,
+        hint: "Find 10x and 100x so the recurring tails match after the decimal point, then subtract: 100x − 10x = 90x.",
+        helpSteps: [
+          `10x = ${decForm[2]}.${decForm[3]}${decForm[3]}... and 100x = ${decForm.slice(2, 4)}.${decForm[3]}${decForm[3]}...`,
+          `Subtract: <strong>90x = ${rawFrac.split("/")[0]}</strong> → <strong>x = ${rawFrac}</strong>.`,
+          `Simplify: <strong>${ans}</strong>.`
+        ],
+        accepted: [ans],
+        displayAnswer: ans,
+        explanation: `100x − 10x = 90x = ${rawFrac.split("/")[0]} ⇒ x = ${rawFrac} = ${ans}.`
+      };
+    } else {
+      // EXTREME: Mixed number + two-digit recurring block after non-recurring digit (denominator 990)
+      const sets = [
+        { expr: "1.23̇6̇  +  0.4̇", dec: "1.2363636... + 0.4444...", ans: "37/22", steps: ["For 1.23̇6̇: 1000x − 10x = 990x = 1236 − 12 = 1224 → 1224/990 = <strong>68/55</strong>.", "For 0.4̇: <strong>4/9</strong>.", "Add fractions: 68/55 + 4/9 = (612 + 220)/495 = 832/495... wait: 1.23̇6̇ = 1 + 234/990 = 1 + 13/55 = <strong>68/55</strong>; 68/55 + 4/9 = <strong>832/495</strong>!"] },
+        { expr: "2.14̇5̇", dec: "2.1454545...", ans: "118/55", steps: ["Let x = 2.1454545... → 10x = 21.4545... and 1000x = 2145.4545...", "Subtract: <strong>990x = 2145 − 21 = 2124</strong> → <strong>x = 2124/990</strong>.", "Divide top and bottom by 18: <strong>118/55</strong>."] },
+        { expr: "1.32̇7̇", dec: "1.3272727...", ans: "73/55", steps: ["Let x = 1.3272727... → 10x = 13.2727... and 1000x = 1327.2727...", "Subtract: <strong>990x = 1327 − 13 = 1314</strong> → <strong>x = 1314/990</strong>.", "Divide top and bottom by 18: <strong>73/55</strong>."] },
+        { expr: "3.16̇3̇", dec: "3.1636363...", ans: "174/55", steps: ["Let x = 3.1636363... → 10x = 31.6363... and 1000x = 3163.6363...", "Subtract: <strong>990x = 3163 − 31 = 3132</strong> → <strong>x = 3132/990</strong>.", "Divide top and bottom by 18: <strong>174/55</strong>."] }
+      ].slice(1);
+      const item = pickRandom(sets);
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Recurring Decimals to Fractions",
+        type: "input",
+        unit: "(improper fraction in simplest form)",
+        diagram: makeEquationBanner(`${item.expr}   (${item.dec})`),
+        question: `Convert ${item.expr} (${item.dec}) into an improper fraction in its simplest form.`,
+        hint: "Use 1000x − 10x = 990x to align the repeating two-digit block, then divide top and bottom by 18!",
+        helpSteps: item.steps,
+        accepted: [item.ans],
+        displayAnswer: item.ans,
+        explanation: `Using 1000x − 10x = 990x and simplifying gives ${item.ans}.`
+      };
+    }
+  },
+
+  // 10. [Autumn 2] Simple & Compound Interest
+  (diff) => {
+    if (diff === "easy") {
+      const p = pickRandom([400, 600, 800, 1200]);
+      const r = pickRandom([3, 4, 5]);
+      const t = randInt(2, 4);
+      const interest = (p * r * t) / 100;
+      const total = p + interest;
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Simple & Compound Interest",
+        type: "input",
+        unit: "£",
+        diagram: makeEquationBanner(`£${p} invested at ${r}% SIMPLE interest for ${t} years`),
+        question: `£${p} is invested at ${r}% simple interest per year for ${t} years. What is the TOTAL amount at the end?`,
+        hint: `Simple interest adds the exact same amount (${r}% of £${p}) each year.`,
+        helpSteps: [
+          `1 year interest = <strong>${r}% of £${p} = £${(p * r) / 100}</strong>.`,
+          `For ${t} years: <strong>£${p} + £${interest} = £${total}</strong>.`
+        ],
+        accepted: [String(total), `£${total}`],
+        displayAnswer: `£${total}`,
+        explanation: `£${p} + (${t} × £${(p * r) / 100}) = £${total}.`
+      };
+    } else if (diff === "mid") {
+      const p = pickRandom([1000, 2000, 2500, 4000]);
+      const r = pickRandom([3, 4, 5]);
+      const t = 3;
+      const mult = 1 + r / 100;
+      const ans = (p * (mult ** t)).toFixed(2);
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Simple & Compound Interest",
+        type: "input",
+        unit: "£ (to 2 d.p.)",
+        diagram: makeEquationBanner(`£${p} at ${r}% COMPOUND interest for ${t} years`),
+        question: `£${p} earns ${r}% compound interest per year for ${t} years. Find the total balance to 2 decimal places.`,
+        hint: `Use the compound multiplier formula: Amount = ${p} × (${mult})³.`,
+        helpSteps: [
+          `Multiplier = <strong>${mult}</strong>.`,
+          `Calculate: <strong>${p} × ${mult}³ = £${ans}</strong>.`
+        ],
+        accepted: [ans, `£${ans}`],
+        displayAnswer: `£${ans}`,
+        explanation: `£${p} × ${mult}³ = £${ans}.`
+      };
+    } else if (diff === "hard") {
+      const p = pickRandom([12000, 15000, 18000, 20000]);
+      const r = pickRandom([12, 15, 18, 20]);
+      const t = 3;
+      const mult = +(1 - r / 100).toFixed(2);
+      const ans = (p * (mult ** t)).toFixed(2);
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Simple & Compound Interest",
+        type: "input",
+        unit: "£",
+        diagram: makeEquationBanner(`Car Value = £${p.toLocaleString()}   |   Depreciates by ${r}% each year   |   ${t} years`),
+        question: `A car loses ${r}% of its value each year. Find its value after ${t} years (to 2 d.p.).`,
+        hint: `Losing ${r}% leaves ${100 - r}%, so multiply by ${mult}³!`,
+        helpSteps: [
+          `Depreciation multiplier = <strong>1 − ${r / 100} = ${mult}</strong>.`,
+          `Value after ${t} years = <strong>${p} × ${mult}³ = £${ans}</strong>.`
+        ],
+        accepted: [ans, `£${ans}`, Number(ans).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })],
+        displayAnswer: `£${ans}`,
+        explanation: `£${p.toLocaleString()} × ${mult}³ = £${ans}.`
+      };
+    } else {
+      // EXTREME: Compound reverse / finding the annual percentage rate r given initial & final value after 3 years
+      const p = pickRandom([2000, 4000, 5000, 8000]);
+      const r = pickRandom([4, 5, 6, 8]);
+      const mult = +(1 + r / 100).toFixed(2);
+      const finalVal = +(p * (mult ** 3)).toFixed(2);
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Simple & Compound Interest",
+        type: "input",
+        unit: "%",
+        diagram: makeEquationBanner(`£${p.toLocaleString()} grows to £${finalVal.toLocaleString("en-GB", { minimumFractionDigits: 2 })} in 3 years (compound)`),
+        question: `£${p.toLocaleString()} is invested in an account paying x% compound interest per year. After 3 years, the balance is £${finalVal.toLocaleString("en-GB", { minimumFractionDigits: 2 })}. Find the value of x.`,
+        hint: `Set up ${p} × m³ = ${finalVal}, divide by ${p}, and take the CUBE ROOT to find the annual multiplier m!`,
+        helpSteps: [
+          `Find m³: <strong>m³ = ${finalVal} ÷ ${p} = ${(mult ** 3).toFixed(6)}</strong>.`,
+          `Take cube root: <strong>m = ∛${(mult ** 3).toFixed(6)} = ${mult}</strong>.`,
+          `Convert multiplier to % increase: <strong>(${mult} − 1) × 100 = ${r}%</strong>.`
+        ],
+        accepted: [String(r), `${r}%`],
+        displayAnswer: `${r}%`,
+        explanation: `∛(${finalVal} ÷ ${p}) = ${mult}, which corresponds to an annual rate of ${r}%.`
+      };
+    }
+  },
+
+  // 11. [Autumn 2] Reverse Percentages
+  (diff) => {
+    if (diff === "easy") {
+      const orig = pickRandom([60, 80, 120, 150, 200]);
+      const pct = pickRandom([10, 20, 25]);
+      const after = orig * (1 + pct / 100);
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Reverse Percentages",
+        type: "input",
+        unit: "£",
+        diagram: makeEquationBanner(`After +${pct}% increase = £${after}`, `Find the ORIGINAL price`),
+        question: `After a ${pct}% price rise, a jacket costs £${after}. What was the original price before the rise?`,
+        hint: `£${after} equals ${100 + pct}% of the original price, so divide by ${(100 + pct) / 100}.`,
+        helpSteps: [
+          `Multiplier = <strong>${(100 + pct) / 100}</strong>.`,
+          `Original price = <strong>£${after} ÷ ${(100 + pct) / 100} = £${orig}</strong>.`
+        ],
+        accepted: [String(orig), `£${orig}`],
+        displayAnswer: `£${orig}`,
+        explanation: `£${after} ÷ ${(100 + pct) / 100} = £${orig}.`
+      };
+    } else if (diff === "mid") {
+      const orig = pickRandom([140, 180, 220, 260, 320]);
+      const pct = pickRandom([15, 20, 30, 35]);
+      const sale = orig * (1 - pct / 100);
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Reverse Percentages",
+        type: "input",
+        unit: "£",
+        diagram: makeEquationBanner(`Sale Price (after ${pct}% OFF) = £${sale}`),
+        question: `In a ${pct}% off sale, a phone costs £${sale}. Calculate its ORIGINAL price before the discount.`,
+        hint: `After ${pct}% off, £${sale} represents ${100 - pct}% of the original price.`,
+        helpSteps: [
+          `Multiplier = <strong>${(100 - pct) / 100}</strong>.`,
+          `Original = <strong>£${sale} ÷ ${(100 - pct) / 100} = £${orig}</strong>.`
+        ],
+        accepted: [String(orig), `£${orig}`],
+        displayAnswer: `£${orig}`,
+        explanation: `£${sale} ÷ ${(100 - pct) / 100} = £${orig}.`
+      };
+    } else if (diff === "hard") {
+      const orig = pickRandom([360, 420, 480, 540, 650]);
+      const total = +(orig * 1.2).toFixed(2);
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Reverse Percentages",
+        type: "input",
+        unit: "£",
+        diagram: makeEquationBanner(`Total Price (INCLUDING 20% VAT) = £${total}`),
+        question: `A builder's bill is £${total} INCLUDING 20% VAT. Find the original price BEFORE VAT.`,
+        hint: "Including 20% VAT means the bill is 120% (1.2 × original). Divide by 1.2!",
+        helpSteps: [
+          `120% of original = <strong>£${total}</strong>.`,
+          `Divide by 1.2: <strong>£${total} ÷ 1.2 = £${orig}</strong>.`
+        ],
+        accepted: [String(orig), `£${orig}`],
+        displayAnswer: `£${orig}`,
+        explanation: `£${total} ÷ 1.2 = £${orig}.`
+      };
+    } else {
+      // EXTREME: Chained percentage change (e.g. +25% then -20% or -15% then +20%) working backwards
+      const orig = pickRandom([200, 300, 400, 500, 600]);
+      const finalVal = +(orig * 1.25 * 0.84).toFixed(2); // +25% then -16% -> 1.05x
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Reverse Percentages",
+        type: "input",
+        unit: "£",
+        diagram: makeEquationBanner(`Original  →  +25%  →  −16%  →  £${finalVal}`),
+        question: `A laptop's price increases by 25%, and then in a clearance sale is reduced by 16% to £${finalVal}. Find the ORIGINAL price.`,
+        hint: "Work backwards step-by-step: first divide by 0.84 (to undo −16%), then divide by 1.25 (to undo +25%)!",
+        helpSteps: [
+          `Combined multiplier = <strong>1.25 × 0.84 = 1.05</strong>.`,
+          `Reverse both changes: <strong>£${finalVal} ÷ 1.05 = £${orig}</strong>.`
+        ],
+        accepted: [String(orig), `£${orig}`],
+        displayAnswer: `£${orig}`,
+        explanation: `Combined multiplier is 1.25 × 0.84 = 1.05; £${finalVal} ÷ 1.05 = £${orig}.`
+      };
+    }
+  },
+
+  // 12. [Autumn 2] Circle Theorems
+  (diff) => {
+    if (diff === "easy") {
+      const acute = randInt(28, 54);
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Circle Theorems",
+        type: "input",
+        unit: "degrees (°)",
+        diagram: `<svg width="320" height="165" viewBox="0 0 320 165">
+          <circle cx="160" cy="82" r="64" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="96" y1="82" x2="224" y2="82" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="160" cy="82" r="3" fill="#1e293b"/>
+          <polyline points="96,82 142,21 224,82" fill="none" stroke="#1e40af" stroke-width="2.2"/>
+          <text x="118" y="75" font-size="13" font-weight="bold" fill="#0f172a">${acute}°</text>
+          <text x="192" y="75" font-size="14" font-weight="bold" fill="#1e40af">x</text>
+        </svg>`,
+        question: `The horizontal line passes through the centre of the circle (diameter). If the left angle is ${acute}°, find angle x.`,
+        hint: "The angle in a semicircle (opposite the diameter) is always 90°!",
+        helpSteps: [
+          "Angle in a semicircle = <strong>90°</strong>.",
+          `Angles in a triangle sum to 180°: <strong>x = 180° − 90° − ${acute}° = ${90 - acute}°</strong>.`
+        ],
+        accepted: [String(90 - acute), `${90 - acute}°`],
+        displayAnswer: `${90 - acute}°`,
+        explanation: `Angle in a semicircle is 90°, so x = 90° − ${acute}° = ${90 - acute}°.`
+      };
+    } else if (diff === "mid") {
+      const circum = randInt(34, 62);
+      const centre = 2 * circum;
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Circle Theorems",
+        type: "input",
+        unit: "degrees (°)",
+        diagram: `<svg width="320" height="165" viewBox="0 0 320 165">
+          <circle cx="160" cy="82" r="64" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="160" cy="82" r="3.5" fill="#0f172a"/>
+          <polyline points="112,124 160,18 208,124" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+          <polyline points="112,124 160,82 208,124" fill="none" stroke="#1e40af" stroke-width="2.2"/>
+          <text x="160" y="44" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">${circum}°</text>
+          <text x="160" y="106" font-size="14" font-weight="bold" fill="#1e40af" text-anchor="middle">x</text>
+        </svg>`,
+        question: `The angle at the circumference is ${circum}°. Find the angle x subtended at the centre of the circle.`,
+        hint: "The angle at the centre is TWICE the angle at the circumference.",
+        helpSteps: [
+          "Angle at centre = 2 × angle at circumference.",
+          `Calculate: <strong>x = 2 × ${circum}° = ${centre}°</strong>.`
+        ],
+        accepted: [String(centre), `${centre}°`],
+        displayAnswer: `${centre}°`,
+        explanation: `Angle at the centre is twice the angle at the circumference: 2 × ${circum}° = ${centre}°.`
+      };
+    } else if (diff === "hard") {
+      const opp = randInt(98, 128);
+      const x = 180 - opp;
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Circle Theorems",
+        type: "input",
+        unit: "degrees (°)",
+        diagram: `<svg width="320" height="165" viewBox="0 0 320 165">
+          <circle cx="160" cy="82" r="64" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+          <polygon points="115,36 212,46 206,126 105,114" fill="none" stroke="#1e40af" stroke-width="2.3"/>
+          <text x="122" y="54" font-size="13" font-weight="bold" fill="#0f172a">${opp}°</text>
+          <text x="188" y="116" font-size="14" font-weight="bold" fill="#1e40af">x</text>
+        </svg>`,
+        question: `All four vertices of the quadrilateral lie on the circumference (cyclic quadrilateral). Find angle x.`,
+        hint: "Opposite angles in a cyclic quadrilateral always add up to 180°.",
+        helpSteps: [
+          "Opposite angles in a cyclic quadrilateral sum to <strong>180°</strong>.",
+          `Calculate: <strong>x = 180° − ${opp}° = ${x}°</strong>.`
+        ],
+        accepted: [String(x), `${x}°`],
+        displayAnswer: `${x}°`,
+        explanation: `Opposite angles in a cyclic quadrilateral sum to 180°, so x = 180° − ${opp}° = ${x}°.`
+      };
+    } else {
+      // EXTREME: Multi-step Tangent + Isosceles Radii + Angle at Centre/Circumference
+      const tangentBase = randInt(24, 38);
+      const radiusChord = 90 - tangentBase;
+      const centreAngle = 180 - 2 * radiusChord; // = 2 * tangentBase
+      const circumAngle = tangentBase;
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Circle Theorems",
+        type: "input",
+        unit: "degrees (°)",
+        diagram: `<svg width="340" height="185" viewBox="0 0 340 185">
+          <circle cx="170" cy="86" r="62" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="65" y1="148" x2="275" y2="148" stroke="#0f172a" stroke-width="2.4"/>
+          <circle cx="170" cy="86" r="3.5" fill="#0f172a"/>
+          <line x1="170" y1="86" x2="170" y2="148" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <line x1="170" y1="86" x2="224" y2="117" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <polyline points="170,148 122,47 224,117 170,148" fill="none" stroke="#1e40af" stroke-width="2.2"/>
+          <text x="198" y="143" font-size="13" font-weight="bold" fill="#b91c1c">${tangentBase}°</text>
+          <text x="136" y="68" font-size="14" font-weight="bold" fill="#1e40af">x</text>
+          <text x="160" y="80" font-size="12" font-weight="bold" fill="#334155">O</text>
+        </svg>`,
+        question: `The bottom horizontal line is a tangent to the circle at the point of contact. If the angle between the tangent and the chord is ${tangentBase}°, find angle x at the circumference (use tangent-radius = 90°, isosceles radii, and angle at centre)!`,
+        hint: `Step 1: Tangent ⊥ radius (90°), so angle inside the radii triangle = 90° − ${tangentBase}° = ${radiusChord}°. Step 2: Two radii make an isosceles triangle! Step 3: Angle at circumference = ½ angle at centre O.`,
+        helpSteps: [
+          `Tangent meets radius at <strong>90°</strong> → angle between radius and chord = <strong>90° − ${tangentBase}° = ${radiusChord}°</strong>.`,
+          `Radii are equal (isosceles triangle) → central angle O = <strong>180° − 2(${radiusChord}°) = ${centreAngle}°</strong>.`,
+          `Angle at circumference = ½ central angle → <strong>x = ${centreAngle}° ÷ 2 = ${circumAngle}°</strong> (which also proves the Alternate Segment Theorem!).`
+        ],
+        accepted: [String(circumAngle), `${circumAngle}°`],
+        displayAnswer: `${circumAngle}°`,
+        explanation: `Tangent-radius 90° gives ${radiusChord}° in the isosceles radii triangle, central angle = ${centreAngle}°, so x = ${circumAngle}°.`
+      };
+    }
+  },
+
+  // 13. [Autumn 2] Fibonacci & Geometric Sequences
+  (diff) => {
+    if (diff === "easy") {
+      const a = randInt(2, 5);
+      const r = pickRandom([2, 3]);
+      const terms = [0, 1, 2, 3].map(i => a * (r ** i));
+      const next = a * (r ** 4);
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Fibonacci & Geometric Sequences",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`${terms.join(",   ")},   ?`),
+        question: `Find the 5th term of this geometric sequence:  ${terms.join(", ")}, ...`,
+        hint: `Find the common ratio by dividing the 2nd term by the 1st term (×${r}).`,
+        helpSteps: [
+          `Each term is multiplied by <strong>${r}</strong>.`,
+          `5th term = <strong>${terms[3]} × ${r} = ${next}</strong>.`
+        ],
+        accepted: [String(next)],
+        displayAnswer: String(next),
+        explanation: `Common ratio is ×${r}, so ${terms[3]} × ${r} = ${next}.`
+      };
+    } else if (diff === "mid") {
+      const t1 = randInt(2, 6);
+      const t2 = randInt(3, 8);
+      const t3 = t1 + t2;
+      const t4 = t2 + t3;
+      const t5 = t3 + t4;
+      const t6 = t4 + t5;
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Fibonacci & Geometric Sequences",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`${t1},   ${t2},   ${t3},   ${t4},   ...`),
+        question: `In this Fibonacci-style sequence (each term is the sum of the two previous terms), find the 6th term.`,
+        hint: `Find the 5th term (${t3} + ${t4}) first, then add the 4th and 5th terms together.`,
+        helpSteps: [
+          `5th term = <strong>${t3} + ${t4} = ${t5}</strong>.`,
+          `6th term = <strong>${t4} + ${t5} = ${t6}</strong>.`
+        ],
+        accepted: [String(t6)],
+        displayAnswer: String(t6),
+        explanation: `5th term = ${t5}, 6th term = ${t4} + ${t5} = ${t6}.`
+      };
+    } else if (diff === "hard") {
+      const t1 = randInt(2, 5);
+      const t2 = randInt(3, 7);
+      const t3 = t1 + t2;
+      const t4 = t2 + t3;
+      const t5 = t3 + t4;
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Fibonacci & Geometric Sequences",
+        type: "input",
+        unit: "",
+        diagram: makeEquationBanner(`1st term = ${t1}   |   4th term = ${t4}`),
+        question: `In a Fibonacci-style sequence (each term is the sum of the two previous terms), the 1st term is ${t1} and the 4th term is ${t4}. Find the 5th term.`,
+        hint: `Call the 2nd term x. Then 3rd term = ${t1} + x, and 4th term = x + (${t1} + x) = ${t1} + 2x = ${t4}!`,
+        helpSteps: [
+          `Let 2nd term = x → 3rd term = <strong>${t1} + x</strong> → 4th term = <strong>${t1} + 2x = ${t4}</strong>.`,
+          `Solve for x: <strong>2x = ${t4 - t1}</strong> → <strong>x = ${t2}</strong> (so 3rd term = ${t3}).`,
+          `5th term = 3rd + 4th = <strong>${t3} + ${t4} = ${t5}</strong>.`
+        ],
+        accepted: [String(t5)],
+        displayAnswer: String(t5),
+        explanation: `${t1} + 2x = ${t4} ⇒ 2nd term = ${t2}, 3rd term = ${t3} ⇒ 5th term = ${t3} + ${t4} = ${t5}.`
+      };
+    } else {
+      // EXTREME: Surd geometric sequence where consecutive terms are (√5 + 1), (4 + 2√5), ... find 3rd term
+      const variants = [
+        { t1: "√3 + 1", t2: "4 + 2√3", r: "√3 + 1", ans: "10 + 6sqrt(3)", acc: ["10+6√3", "10+6sqrt(3)", "10+6sqrt3"], steps: ["Notice that 4 + 2√3 = (√3 + 1)(√3 + 1), so the common ratio is <strong>r = √3 + 1</strong>.", "Multiply the 2nd term by r: <strong>(4 + 2√3)(√3 + 1)</strong>.", "Expand: 4√3 + 4 + 6 + 2√3 = <strong>10 + 6√3</strong>."] },
+        { t1: "√2 + 1", t2: "3 + 2√2", r: "√2 + 1", ans: "7 + 5sqrt(2)", acc: ["7+5√2", "7+5sqrt(2)", "7+5sqrt2"], steps: ["Notice that 3 + 2√2 = (√2 + 1)², so the common ratio is <strong>r = √2 + 1</strong>.", "Multiply the 2nd term by r: <strong>(3 + 2√2)(√2 + 1)</strong>.", "Expand: 3√2 + 3 + 4 + 2√2 = <strong>7 + 5√2</strong>."] },
+        { t1: "√5 − 1", t2: "6 − 2√5", r: "√5 − 1", ans: "8sqrt(5) - 16", acc: ["8√5-16", "8sqrt(5)-16", "-16+8√5", "-16+8sqrt(5)"], steps: ["Notice that (√5 − 1)² = 5 − 2√5 + 1 = 6 − 2√5, so the common ratio is <strong>r = √5 − 1</strong>.", "Multiply 2nd term by r: <strong>(6 − 2√5)(√5 − 1)</strong>.", "Expand: 6√5 − 6 − 10 + 2√5 = <strong>8√5 − 16</strong>."] }
+      ];
+      const v = pickRandom(variants);
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] Fibonacci & Geometric Sequences",
+        type: "input",
+        unit: "(write √ as sqrt)",
+        diagram: makeEquationBanner(`Geometric sequence:   (${v.t1}),   (${v.t2}),   ?`),
+        question: `The first two terms of a geometric sequence are (${v.t1}) and (${v.t2}). Find the exact 3rd term in simplified surd form.`,
+        hint: `Find the common ratio r = (2nd term) ÷ (1st term) by rationalising, or notice that 2nd term = (1st term)²!`,
+        helpSteps: v.steps,
+        accepted: v.acc,
+        displayAnswer: v.ans.replace(/sqrt\((\d+)\)/g, "√$1"),
+        explanation: `Common ratio r = ${v.r}; multiplying (${v.t2}) by (${v.r}) gives ${v.ans.replace(/sqrt\((\d+)\)/g, "√$1")}.`
+      };
+    }
+  },
+
+  // 14. [Autumn 2] nth Term & Quadratic Sequences
+  (diff) => {
+    if (diff === "easy") {
+      const m = randInt(4, 9);
+      const c = randInt(2, 11);
+      const terms = [1, 2, 3, 4].map(n => m * n + c);
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] nth Term & Quadratic Sequences",
+        type: "input",
+        unit: "(e.g. 5n+3)",
+        diagram: makeEquationBanner(`${terms.join(",   ")},   ...`),
+        question: `Find the nth term rule for the linear sequence:  ${terms.join(", ")}, ...`,
+        hint: `Find the step (+${m}) for ${m}n, then check what to add or subtract to match the 1st term.`,
+        helpSteps: [
+          `Common difference = <strong>+${m}</strong> → starts with <strong>${m}n</strong>.`,
+          `0th term = <strong>${terms[0]} − ${m} = +${c}</strong> → <strong>${m}n + ${c}</strong>.`
+        ],
+        accepted: [`${m}n+${c}`],
+        displayAnswer: `${m}n + ${c}`,
+        explanation: `Common difference +${m} and 0th term +${c} gives ${m}n + ${c}.`
+      };
+    } else if (diff === "mid") {
+      const k = randInt(2, 9);
+      const terms = [1, 2, 3, 4].map(n => n * n + k);
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] nth Term & Quadratic Sequences",
+        type: "input",
+        unit: "(use n^2 for n²)",
+        diagram: makeEquationBanner(`${terms.join(",   ")},   ...`),
+        question: `Find the nth term of this quadratic sequence (type n^2 for n², e.g. n^2+4):  ${terms.join(", ")}, ...`,
+        hint: `Compare each term to the square numbers 1, 4, 9, 16...`,
+        helpSteps: [
+          `Square numbers: 1, 4, 9, 16...`,
+          `Each term is ${k} more than n²: <strong>n² + ${k}</strong>.`
+        ],
+        accepted: [`n^2+${k}`, `n²+${k}`, `1n^2+${k}`],
+        displayAnswer: `n² + ${k}`,
+        explanation: `Each term is n² + ${k}.`
+      };
+    } else if (diff === "hard") {
+      const b = randInt(2, 4);
+      const c = randInt(1, 5);
+      const terms = [1, 2, 3, 4].map(n => n * n + b * n + c);
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] nth Term & Quadratic Sequences",
+        type: "input",
+        unit: "(use n^2 for n², e.g. n^2+3n+2)",
+        diagram: makeEquationBanner(`${terms.join(",   ")},   ...`),
+        question: `Find the full nth term of this quadratic sequence (use n^2 for n², e.g. n^2+3n+2).`,
+        hint: "The second difference is +2 (so it starts with 1n²). Subtract n² (1, 4, 9, 16) from your sequence to find the remaining linear part!",
+        helpSteps: [
+          `Second difference = +2 → coefficient of n² is <strong>2 ÷ 2 = 1</strong> (<strong>n²</strong>).`,
+          `Subtract n² (1, 4, 9, 16) from (${terms.join(", ")}): leaves <strong>${terms[0] - 1}, ${terms[1] - 4}, ${terms[2] - 9}, ${terms[3] - 16}</strong>.`,
+          `Linear nth term of remainder = <strong>${b}n + ${c}</strong> → Full rule: <strong>n² + ${b}n + ${c}</strong>.`
+        ],
+        accepted: [`n^2+${b}n+${c}`, `n²+${b}n+${c}`, `1n^2+${b}n+${c}`],
+        displayAnswer: `n² + ${b}n + ${c}`,
+        explanation: `Subtracting n² leaves ${terms[0] - 1}, ${terms[1] - 4}, ${terms[2] - 9}... which has rule ${b}n + ${c}, so nth term = n² + ${b}n + ${c}.`
+      };
+    } else {
+      // EXTREME: Leading coefficient a = 2 or 3 (2n² + bn + c or 3n² + bn - c)
+      const a = pickRandom([2, 3]);
+      const b = randInt(1, 4);
+      const c = randInt(1, 5);
+      const terms = [1, 2, 3, 4].map(n => a * n * n + b * n + c);
+      const rem = [1, 2, 3, 4].map(n => b * n + c);
+      return {
+        term: "Autumn 2",
+        topic: "[Autumn 2] nth Term & Quadratic Sequences",
+        type: "input",
+        unit: "(use n^2 for n², e.g. 2n^2+3n+1)",
+        diagram: makeEquationBanner(`${terms.join(",   ")},   ...`),
+        question: `Find the nth term of this quadratic sequence where the coefficient of n² is greater than 1 (use n^2 for n²):  ${terms.join(", ")}, ...`,
+        hint: `Find the second difference (+${2 * a}) and HALVE it to get ${a}n². Then subtract ${a}n² (${a}, ${4 * a}, ${9 * a}, ${16 * a}) from the sequence!`,
+        helpSteps: [
+          `1st differences: ${terms[1] - terms[0]}, ${terms[2] - terms[1]}, ${terms[3] - terms[2]} → 2nd difference = <strong>+${2 * a}</strong>.`,
+          `Halve 2nd difference: <strong>${2 * a} ÷ 2 = ${a}</strong> → starts with <strong>${a}n²</strong>.`,
+          `Subtract ${a}n² (${a}, ${4 * a}, ${9 * a}, ${16 * a}): leaves <strong>${rem.join(", ")}</strong>, which has nth term <strong>${b}n + ${c}</strong> → <strong>${a}n² + ${b}n + ${c}</strong>.`
+        ],
+        accepted: [`${a}n^2+${b}n+${c}`, `${a}n²+${b}n+${c}`],
+        displayAnswer: `${a}n² + ${b}n + ${c}`,
+        explanation: `Second difference is +${2 * a} ⇒ ${a}n²; subtracting ${a}n² leaves ${rem.join(", ")} (${b}n + ${c}), giving ${a}n² + ${b}n + ${c}.`
+      };
+    }
+  },
+  // 15. [Spring 1] Conics 1 & 2 – FP1
+  (diff) => {
+    const a = randInt(2, 6);
+    const b = a + randInt(1, 3);
+    const eVal = Math.sqrt(1 - (a * a) / (b * b)).toFixed(2);
+    return {
+      term: "Spring 1",
+      topic: "[Spring 1] Conics 1 & 2 – FP1",
+      type: "mcq",
+      diagram: makeEquationBanner(`Ellipse:  x²/${b * b} + y²/${a * a} = 1`, `FP1 Conics`),
+      question: `For the ellipse x²/${b * b} + y²/${a * a} = 1, which expression gives its eccentricity e?`,
+      hint: `For an ellipse with a > b, b² = a²(1 − e²).`,
+      helpSteps: [
+        `Here <strong>a = ${b}</strong> and <strong>b = ${a}</strong>.`,
+        `Use <strong>e = √(1 − b²/a²)</strong> = √(1 − ${a * a}/${b * b}) ≈ <strong>${eVal}</strong>.`
+      ],
+      options: [
+        `√(1 − ${a * a}/${b * b})`,
+        `√(1 + ${a * a}/${b * b})`,
+        `${a}/${b}`,
+        `√(${b * b} − ${a * a})`
+      ],
+      answerIndex: 0,
+      explanation: `For x²/a² + y²/b² = 1 with a > b, eccentricity is e = √(1 − b²/a²).`
+    };
+  },
+
+  // 16. [Spring 1] Methods in Calculus – FP1 (7.1/7.2)
+  (diff) => {
+    const k = randInt(2, 8);
+    const ans = (k / 2).toFixed(1).replace(/\.0$/, "");
+    return {
+      term: "Spring 1",
+      topic: "[Spring 1] Methods in Calculus – FP1 (7.1/7.2)",
+      type: "input",
+      unit: "",
+      diagram: makeEquationBanner(`∫₁^∞  ${k} / x³  dx`),
+      question: `Evaluate the improper integral ∫₁^∞ (${k}/x³) dx.`,
+      hint: `Integrate ${k}x⁻³ to get −(${k}/2)x⁻², then apply limits 1 and ∞.`,
+      helpSteps: [
+        `∫ ${k}x⁻³ dx = <strong>−${k / 2}x⁻²</strong>.`,
+        `At ∞: 0; at 1: −${k / 2}. Subtract: 0 − (−${k / 2}) = <strong>${ans}</strong>.`
+      ],
+      accepted: [ans, String(k / 2)],
+      displayAnswer: ans,
+      explanation: `[-${k / 2}x⁻²]₁^∞ = 0 − (−${k / 2}) = ${ans}.`
+    };
+  },
+
+  // 17. [Spring 1] Reducible Differential Equations – FP1
+  (diff) => {
+    return {
+      term: "Spring 1",
+      topic: "[Spring 1] Reducible Differential Equations – FP1",
+      type: "mcq",
+      diagram: makeEquationBanner(`dy/dx = y/x + x`, `Substitution: y = vx`),
+      question: `Using the substitution y = vx, what reduced differential equation in v and x do you obtain?`,
+      hint: `Differentiate y = vx with respect to x using the product rule: dy/dx = v + x(dv/dx).`,
+      helpSteps: [
+        `Substitute dy/dx = v + x(dv/dx) and y/x = v.`,
+        `<strong>v + x(dv/dx) = v + x</strong> → <strong>dv/dx = 1</strong>.`
+      ],
+      options: [
+        "dv/dx = 1",
+        "x(dv/dx) = v + x",
+        "dv/dx = x",
+        "v(dv/dx) = 1"
+      ],
+      answerIndex: 0,
+      explanation: `v + x(dv/dx) = v + x cancels v on both sides, leaving dv/dx = 1.`
+    };
+  },
+
+  // 18. [Spring 1] t-formulae – FP1
+  (diff) => {
+    return {
+      term: "Spring 1",
+      topic: "[Spring 1] t-formulae – FP1",
+      type: "mcq",
+      diagram: makeEquationBanner(`t = tan(x/2)`, `Simplify (1 − cos x) / sin x`),
+      question: `Using the t-formulae (t = tan(x/2)), simplify (1 − cos x) / sin x in terms of t.`,
+      hint: `Recall sin x = 2t/(1 + t²) and cos x = (1 − t²)/(1 + t²).`,
+      helpSteps: [
+        `1 − cos x = <strong>2t²/(1 + t²)</strong>.`,
+        `Divide by sin x = 2t/(1 + t²): <strong>t</strong>.`
+      ],
+      options: ["t", "1/t", "2t", "t²"],
+      answerIndex: 0,
+      explanation: `(1 − cos x) / sin x = (2t²/(1 + t²)) ÷ (2t/(1 + t²)) = t.`
+    };
+  },
+
+  // 19. [Spring 1] Methods in Calculus – FP1 (7.3)
+  (diff) => {
+    return {
+      term: "Spring 1",
+      topic: "[Spring 1] Methods in Calculus – FP1 (7.3)",
+      type: "input",
+      unit: "",
+      diagram: makeEquationBanner(`∫₀^(π/2)  1 / (1 + sin x)  dx`, `t = tan(x/2)`),
+      question: `Using t = tan(x/2), evaluate ∫₀^(π/2) 1/(1 + sin x) dx.`,
+      hint: `Limits change from t = 0 to t = 1; dx = 2/(1 + t²) dt.`,
+      helpSteps: [
+        `1 + sin x = (1 + t)² / (1 + t²).`,
+        `∫₀¹ 2/(1 + t)² dt = [-2/(1 + t)]₀¹ = −1 − (−2) = <strong>1</strong>.`
+      ],
+      accepted: ["1"],
+      displayAnswer: "1",
+      explanation: `∫₀¹ 2/(1 + t)² dt = [-2/(1 + t)]₀¹ = 1.`
+    };
+  },
+
+  // 20. [Spring 1] Proof by Induction – CP1
+  (diff) => {
+    return {
+      term: "Spring 1",
+      topic: "[Spring 1] Proof by Induction – CP1",
+      type: "mcq",
+      diagram: makeEquationBanner(`f(n) = 5ⁿ − 1`, `Divisible by 4`),
+      question: `In proving f(n) = 5ⁿ − 1 is divisible by 4 by induction, which expression equals f(k + 1) − f(k)?`,
+      hint: `Compute (5^(k+1) − 1) − (5^k − 1) and factor out 5^k.`,
+      helpSteps: [
+        `5^(k+1) − 5^k = 5·5^k − 5^k = <strong>4·5^k</strong>.`,
+        `Since 4·5^k is a multiple of 4, the inductive step holds.`
+      ],
+      options: ["4·5^k", "5·5^k", "4·5^k − 1", "5^k + 4"],
+      answerIndex: 0,
+      explanation: `f(k + 1) − f(k) = (5^(k+1) − 1) − (5^k − 1) = 4·5^k.`
+    };
+  },
+
+  // 21. [Spring 1] Inequalities – FP1
+  (diff) => {
+    const a = randInt(2, 5);
+    const b = a + randInt(2, 4);
+    return {
+      term: "Spring 1",
+      topic: "[Spring 1] Inequalities – FP1",
+      type: "mcq",
+      diagram: makeEquationBanner(`(x + ${b}) / (x − 1) > ${a}`, `x ≠ 1`),
+      question: `Which inequality is equivalent to (x + ${b})/(x − 1) > ${a} after multiplying by (x − 1)²?`,
+      hint: `Since (x − 1)² > 0, the inequality direction does not flip.`,
+      helpSteps: [
+        `Multiply by (x − 1)²: <strong>(x + ${b})(x − 1) > ${a}(x − 1)²</strong>.`,
+        `Rearrange: <strong>(x − 1)[(x + ${b}) − ${a}(x − 1)] > 0</strong>.`
+      ],
+      options: [
+        `(x − 1)[(x + ${b}) − ${a}(x − 1)] > 0`,
+        `(x + ${b})(x − 1) < ${a}`,
+        `(x − 1)² > 0`,
+        `x + ${b} > ${a}`
+      ],
+      answerIndex: 0,
+      explanation: `Multiplying by (x − 1)² > 0 preserves the inequality and factors out (x − 1).`
+    };
+  },
+
+  // 22. [Spring 1] Taylor Series – FP1
+  (diff) => {
+    return {
+      term: "Spring 1",
+      topic: "[Spring 1] Taylor Series – FP1",
+      type: "mcq",
+      diagram: makeEquationBanner(`f(x) = ln(1 + x)`, `Maclaurin / Taylor around x = 0`),
+      question: `What are the first two non-zero terms of the Taylor series for ln(1 + x) around x = 0?`,
+      hint: `f(0) = 0, f'(0) = 1, f''(0) = −1.`,
+      helpSteps: [
+        `f(x) ≈ f(0) + f'(0)x + f''(0)x²/2!`,
+        `Gives <strong>x − x²/2</strong>.`
+      ],
+      options: ["x − x²/2", "x + x²/2", "1 − x", "x − x²"],
+      answerIndex: 0,
+      explanation: `ln(1 + x) = x − x²/2 + x³/3 − ...`
+    };
+  },
+
+  // 23. [Spring 2] Numerical Methods – FP1 (Newton-Raphson)
+  (diff) => {
+    const k = pickRandom([5, 7, 10]);
+    const x0 = 2;
+    const x1 = +(x0 - (x0 * x0 - k) / (2 * x0)).toFixed(4);
+    return {
+      term: "Spring 2",
+      topic: "[Spring 2] Numerical Methods – FP1",
+      type: "input",
+      unit: "(2 d.p.)",
+      diagram: makeEquationBanner(`f(x) = x² − ${k}`, `x₀ = 2  (Newton–Raphson)`),
+      question: `Use one iteration of Newton–Raphson with x₀ = 2 to approximate a root of f(x) = x² − ${k} (to 2 d.p.).`,
+      hint: `x₁ = x₀ − f(x₀)/f'(x₀) where f'(x) = 2x.`,
+      helpSteps: [
+        `f(2) = ${4 - k}, f'(2) = 4.`,
+        `x₁ = 2 − (${4 - k})/4 = <strong>${x1.toFixed(2)}</strong>.`
+      ],
+      accepted: [x1.toFixed(2), String(x1)],
+      displayAnswer: x1.toFixed(2),
+      explanation: `x₁ = 2 − (4 − ${k})/4 = ${x1.toFixed(2)}.`
+    };
+  },
+
+  // 24. [Spring 2] Numerical Methods – FP1 (Euler's Method & Revision)
+  (diff) => {
+    const h = 0.2;
+    const y0 = 1;
+    const y1 = +(y0 + h * (0 + y0)).toFixed(2);
+    return {
+      term: "Spring 2",
+      topic: "[Spring 2] Numerical Methods – FP1",
+      type: "input",
+      unit: "",
+      diagram: makeEquationBanner(`dy/dx = x + y,  y(0) = 1`, `Euler's method: h = 0.2`),
+      question: `REVISION / NUMERICAL METHODS: Use Euler's method with h = 0.2 to estimate y(0.2).`,
+      hint: `y₁ = y₀ + h·f(x₀, y₀).`,
+      helpSteps: [
+        `f(0, 1) = 1.`,
+        `y(0.2) = 1 + 0.2(1) = <strong>${y1}</strong>.`
+      ],
+      accepted: [String(y1), y1.toFixed(1)],
+      displayAnswer: String(y1),
+      explanation: `y₁ = 1 + 0.2 × 1 = ${y1}.`
+    };
+  }
+
+];
+
+let selectedQuestionCount = 20;
+let currentQuestions = [];
+
+function updateQuestionCountSetting(val) {
+  selectedQuestionCount = parseInt(val, 10);
+  const label = document.getElementById("selectedQuestionsLabel");
+  label.textContent = `${selectedQuestionCount} Qs`;
+  bumpPill(label);
+
+  if (!timerRunning && !testFinishedByTimer) {
+    generateNewQuestionSet();
+    initFilters();
+    renderQuestions();
+  }
+}
+
+function getGeneratorsForTermScope() {
+  if (currentTermScope === "ALL") return questionGenerators;
+  const filtered = questionGenerators.filter(genFn => {
+    const sample = genFn(currentDifficulty);
+    if (currentTermScope === "AUTUMN_1_2") {
+      return sample.term === "Autumn 1" || sample.term === "Autumn 2";
+    }
+    if (currentTermScope === "SPRING_1_2") {
+      return sample.term === "Spring 1" || sample.term === "Spring 2";
+    }
+    return true;
+  });
+  return filtered.length > 0 ? filtered : questionGenerators;
+}
+
+function generateNewQuestionSet() {
+  const sourceGenerators = getGeneratorsForTermScope();
+  let pool = [];
+  while (pool.length < selectedQuestionCount) {
+    const batch = [...sourceGenerators].sort(() => Math.random() - 0.5);
+    pool = pool.concat(batch);
+  }
+  const chosen = pool.slice(0, selectedQuestionCount);
+  currentQuestions = chosen.map((genFn, idx) => {
+    const qObj = genFn(currentDifficulty);
+    qObj.id = idx + 1;
+    qObj.difficulty = currentDifficulty;
+    qObj.checked = false;
+    return qObj;
+  });
+}
+
+function initFilters() {
+  const select = document.getElementById("topicFilter");
+  select.innerHTML = `<option value="ALL">All Topics (${currentQuestions.length} Questions)</option>`;
+  const topics = [...new Set(currentQuestions.map(q => q.topic))];
+  topics.forEach(t => {
+    const opt = document.createElement("option");
+    opt.value = t;
+    opt.textContent = t;
+    select.appendChild(opt);
+  });
+}
+
+function toggleHint(id) {
+  const box = document.getElementById(`hint-${id}`);
+  const btn = document.getElementById(`hint-btn-${id}`);
+  const isVisible = box.classList.toggle("visible");
+  btn.innerHTML = isVisible ? "🔍 Hide Hint" : "🔍 Hint";
+}
+
+function toggleHelp(id) {
+  const box = document.getElementById(`help-${id}`);
+  const btn = document.getElementById(`help-btn-${id}`);
+  const isVisible = box.classList.toggle("visible");
+  btn.innerHTML = isVisible ? "💡 Hide Help" : "💡 Help Me";
+}
+
+function checkQuestionById(qId) {
+  const qObj = currentQuestions.find(item => item.id === qId);
+  if (!qObj) return;
+  if (!isQuestionAnswered(qObj)) {
+    const inputEl = document.getElementById(`input-${qId}`);
+    if (inputEl) inputEl.focus();
+    return;
+  }
+  qObj.checked = true;
+  markSingleQuestion(qObj);
+}
+
+function handleMcqSelect(qId, radioEl) {
+  const card = document.getElementById(`card-${qId}`);
+  card.querySelectorAll(".option-label").forEach(lbl => lbl.classList.remove("selected"));
+  if (radioEl && radioEl.parentElement) {
+    radioEl.parentElement.classList.add("selected");
+  }
+  updateProgress();
+  if (markingMode === "instant") {
+    const qObj = currentQuestions.find(item => item.id === qId);
+    if (qObj) {
+      qObj.checked = true;
+      markSingleQuestion(qObj);
+    }
+  }
+}
+
+function handleTextInput(qId, inputEl) {
+  if (inputEl.value.trim().length > 0) {
+    inputEl.classList.add("has-value");
+  } else {
+    inputEl.classList.remove("has-value");
+  }
+  updateProgress();
+  if (markingMode === "instant") {
+    const qObj = currentQuestions.find(item => item.id === qId);
+    if (qObj && qObj.checked) {
+      if (isQuestionAnswered(qObj)) {
+        markSingleQuestion(qObj);
+      } else {
+        qObj.checked = false;
+        clearQuestionMark(qId);
+        updateLiveScoreBadge();
+      }
+    }
+  }
+}
+
+function clearQuestionMark(qId) {
+  const card = document.getElementById(`card-${qId}`);
+  const fb = document.getElementById(`feedback-${qId}`);
+  if (card) card.classList.remove("correct", "incorrect");
+  if (fb) {
+    fb.classList.remove("correct", "incorrect", "visible");
+    fb.innerHTML = "";
+  }
+}
+
+function renderQuestions() {
+  const container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+
+  currentQuestions.forEach((q, idx) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+    card.id = `card-${q.id}`;
+    card.dataset.topic = q.topic;
+    card.style.animationDelay = `${Math.min(idx * 35, 450)}ms`;
+
+    let helpListHTML = q.helpSteps.map(step => `<li>${step}</li>`).join("");
+    const cleanTopicName = q.topic.replace(/^\[Autumn \d\]\s*/, "");
+    const diffLabel = difficultyBadgeLabels[q.difficulty] || q.difficulty.toUpperCase();
+
+    let inputHTML = "";
+    if (q.type === "mcq") {
+      inputHTML = `<div class="options-list">`;
+      q.options.forEach((opt, optIdx) => {
+        inputHTML += `
+          <label class="option-label">
+            <input type="radio" name="q-${q.id}" value="${optIdx}" onchange="handleMcqSelect(${q.id}, this)">
+            <span>${opt}</span>
+          </label>
+        `;
+      });
+      inputHTML += `</div>`;
+    } else {
+      inputHTML = `
+        <div class="text-input-wrap">
+          <input type="text" class="answer-input" id="input-${q.id}" placeholder="Type your answer here..."
+            oninput="handleTextInput(${q.id}, this)"
+            onblur="if(markingMode==='instant'){const qObj=currentQuestions.find(item=>item.id===${q.id});if(qObj&&isQuestionAnswered(qObj)){qObj.checked=true;markSingleQuestion(qObj);}}"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();if(markingMode==='instant'){checkQuestionById(${q.id});}}">
+          <button type="button" class="btn-check-q" id="check-btn-${q.id}" style="display:${markingMode === 'instant' ? 'inline-block' : 'none'};" onclick="checkQuestionById(${q.id})">✓ Check Answer</button>
+          ${q.unit ? `<span class="unit-hint">${q.unit}</span>` : ""}
+        </div>
+      `;
+    }
+
+    card.innerHTML = `
+      <div class="q-meta">
+        <span class="q-num">
+          <span>Question ${idx + 1}</span>
+          <span class="diff-tag ${q.difficulty}">${diffLabel}</span>
+          <span class="term-badge">${q.term}</span>
+        </span>
+        <div class="q-meta-right">
+          <button type="button" class="btn-hint" id="hint-btn-${q.id}" onclick="toggleHint(${q.id})">🔍 Hint</button>
+          <button type="button" class="btn-help" id="help-btn-${q.id}" onclick="toggleHelp(${q.id})">💡 Help Me</button>
+          <span class="topic-badge">${cleanTopicName}</span>
+        </div>
+      </div>
+      <div class="q-diagram">${q.diagram}</div>
+      <p class="q-text">${q.question}</p>
+      <div class="hint-box" id="hint-${q.id}">
+        <span class="hint-box-title">Quick Hint:</span>
+        <span>${q.hint}</span>
+      </div>
+      <div class="help-box" id="help-${q.id}">
+        <span class="help-box-title">How to Solve Step-by-Step:</span>
+        <ol>${helpListHTML}</ol>
+      </div>
+      ${inputHTML}
+      <div class="feedback" id="feedback-${q.id}"></div>
+    `;
+    container.appendChild(card);
+  });
+
+  filterQuestions();
+  updateProgress();
+  if (markingMode === "instant") updateLiveScoreBadge();
+}
+
+function getVisibleQuestions() {
+  const filter = document.getElementById("topicFilter").value;
+  if (filter === "ALL") return currentQuestions;
+  return currentQuestions.filter(q => q.topic === filter);
+}
+
+function filterQuestions() {
+  const filter = document.getElementById("topicFilter").value;
+  currentQuestions.forEach(q => {
+    const card = document.getElementById(`card-${q.id}`);
+    if (card) {
+      card.style.display = (filter === "ALL" || q.topic === filter) ? "block" : "none";
+    }
+  });
+  updateProgress();
+  if (markingMode === "instant") updateLiveScoreBadge();
+}
+
+function isQuestionAnswered(q) {
+  const card = document.getElementById(`card-${q.id}`);
+  let answered = false;
+  if (q.type === "mcq") {
+    answered = document.querySelector(`input[name="q-${q.id}"]:checked`) !== null;
+  } else {
+    const el = document.getElementById(`input-${q.id}`);
+    answered = el && el.value.trim().length > 0;
+  }
+  if (card) {
+    card.classList.toggle("answered-card", answered);
+  }
+  return answered;
+}
+
+function updateProgress() {
+  const visible = getVisibleQuestions();
+  const answeredCount = visible.filter(isQuestionAnswered).length;
+  document.getElementById("progressText").textContent = `Answered: ${answeredCount} / ${visible.length}`;
+}
+
+function normalizeText(str) {
+  return str.toLowerCase()
+    .replace(/\s+/g, "")
+    .replace(/−/g, "-")
+    .replace(/×/g, "*")
+    .replace(/≤/g, "<=")
+    .replace(/≥/g, ">=")
+    .replace(/²/g, "^2")
+    .replace(/³/g, "^3");
+}
+
+function gradeQuiz(isAutoTimeUp = false) {
+  if (!isAutoTimeUp && timerRunning) {
+    pauseTimer();
+  }
+
+  const visible = getVisibleQuestions();
+  let score = 0;
+
+  visible.forEach(q => {
+    q.checked = true;
+    const card = document.getElementById(`card-${q.id}`);
+    const fb = document.getElementById(`feedback-${q.id}`);
+    card.classList.remove("correct", "incorrect");
+    fb.classList.remove("correct", "incorrect", "visible");
+
+    let isCorrect = false;
+    let correctText = "";
+
+    if (q.type === "mcq") {
+      const selected = document.querySelector(`input[name="q-${q.id}"]:checked`);
+      correctText = q.options[q.answerIndex];
+      if (selected && parseInt(selected.value, 10) === q.answerIndex) {
+        isCorrect = true;
+      }
+    } else {
+      const userRaw = document.getElementById(`input-${q.id}`).value.trim();
+      const userNorm = normalizeText(userRaw);
+      correctText = q.displayAnswer;
+      isCorrect = q.accepted.some(acc => normalizeText(acc) === userNorm);
+    }
+
+    if (isCorrect) {
+      score++;
+      card.classList.add("correct");
+      fb.classList.add("correct", "visible");
+      fb.innerHTML = `<strong>Correct!</strong> ${q.explanation}`;
+    } else {
+      card.classList.add("incorrect");
+      fb.classList.add("incorrect", "visible");
+      fb.innerHTML = `<strong>Incorrect.</strong> Correct answer: <strong>${correctText}</strong><br>${q.explanation}`;
+    }
+  });
+
+  if (markingMode === "instant") {
+    updateLiveScoreBadge();
+  }
+
+  const pct = Math.round((score / visible.length) * 100);
+  const summaryText = `${score} / ${visible.length} (${pct}%)`;
+  const panel = document.getElementById("scorePanel");
+  document.getElementById("scoreDisplay").textContent = summaryText;
+
+  let msg = "Keep practising — use '🔍 Hint' for a nudge or '💡 Help Me' to see the step-by-step method, then hit Reset Test for fresh numbers!";
+  if (isAutoTimeUp) {
+    msg = "Time limit reached! Review your marked answers below or click '🔄 Reset Test' for a fresh timed session.";
+  } else if (pct >= 85) {
+    msg = "Top 9H/10I marks! Hit '🔄 Reset Test' for a brand-new set of Autumn 1 & 2 exam numbers.";
+  } else if (pct >= 65) {
+    msg = "Good work! Check the red cards below, then click '🔄 Reset Test' to practice similar 9H/10I questions with new numbers.";
+  }
+  document.getElementById("scoreMessage").textContent = msg;
+
+  panel.classList.add("visible");
+  if (!isAutoTimeUp) {
+    document.getElementById("modalTitleText").textContent = "📝 Test Submitted!";
+    document.getElementById("modalSubText").textContent = "The invigilator is taking away your test paper...";
+    document.getElementById("modalScoreText").textContent = summaryText;
+    document.getElementById("timeUpModal").classList.add("visible");
+    playInvigilatorCutscene();
+  }
+  return summaryText;
+}
+
+function resetQuiz() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  testFinishedByTimer = false;
+  remainingSeconds = selectedMinutes * 60;
+  renderTimerDisplay();
+
+  document.getElementById("timeSlider").disabled = false;
+  document.getElementById("questionCountSlider").disabled = false;
+  document.querySelectorAll(".diff-pill").forEach(b => b.disabled = false);
+  document.querySelectorAll(".mode-pill").forEach(b => b.disabled = false);
+  document.querySelectorAll(".term-pill").forEach(b => b.disabled = false);
+
+  const toggleBtn = document.getElementById("timerToggleBtn");
+  toggleBtn.disabled = false;
+  toggleBtn.textContent = "▶ Start Timer";
+
+  document.getElementById("timeUpBanner").classList.remove("visible");
+  document.getElementById("timeUpModal").classList.remove("visible");
+  document.getElementById("scorePanel").classList.remove("visible");
+
+  generateNewQuestionSet();
+  initFilters();
+  renderQuestions();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+let cutsceneTimers = [];
+
+function clearCutsceneTimers() {
+  cutsceneTimers.forEach(t => clearTimeout(t));
+  cutsceneTimers = [];
+}
+
+function playInvigilatorCutscene() {
+  clearCutsceneTimers();
+
+  const stage = document.getElementById("cutsceneStage");
+  const caption = document.getElementById("cutsceneCaption");
+  const invig = document.getElementById("invigilatorChar");
+  const fallPivot = document.getElementById("invigFallPivot");
+  const deskPaper = document.getElementById("deskTestPaper");
+  const stolenPaper = document.getElementById("invigStolenPaper");
+  const stareLine = document.getElementById("stareLine");
+  const flyingPapers = document.getElementById("flyingPapersGroup");
+  const crashBadge = document.getElementById("crashBadge");
+  const trippingChair = document.getElementById("trippingChair");
+  const mouthLine = document.getElementById("invigMouthLine");
+  const mouthShock = document.getElementById("invigMouthShock");
+  const bun = document.getElementById("invigBun");
+
+  stage.classList.remove("stage-shake");
+  flyingPapers.style.opacity = "0";
+  flyingPapers.classList.remove("papers-flying");
+  crashBadge.style.opacity = "0";
+  stareLine.style.opacity = "0";
+  deskPaper.style.opacity = "1";
+  stolenPaper.style.opacity = "0";
+  mouthLine.style.opacity = "1";
+  mouthShock.style.opacity = "0";
+  bun.setAttribute("cx", "13");
+
+  invig.style.transition = "none";
+  fallPivot.style.transition = "none";
+  trippingChair.style.transition = "none";
+  invig.setAttribute("transform", "translate(435, 118)");
+  fallPivot.setAttribute("transform", "rotate(0, 0, 72)");
+  trippingChair.setAttribute("transform", "rotate(0, 0, 58)");
+
+  caption.textContent = "🚶‍♀️ Invigilator walking over to collect your paper...";
+  invig.classList.add("invig-walking");
+
+  cutsceneTimers.push(setTimeout(() => {
+    invig.style.transition = "transform 1.45s linear";
+    invig.setAttribute("transform", "translate(162, 118)");
+  }, 50));
+
+  cutsceneTimers.push(setTimeout(() => {
+    invig.classList.remove("invig-walking");
+    caption.textContent = '📄 "Time is up! I\'ll take your test paper now."';
+  }, 1550));
+
+  cutsceneTimers.push(setTimeout(() => {
+    deskPaper.style.opacity = "0";
+    stolenPaper.style.opacity = "1";
+    caption.textContent = "👀 Walking back to her desk... while still staring right at you!";
+  }, 2150));
+
+  cutsceneTimers.push(setTimeout(() => {
+    invig.classList.add("invig-walking");
+    stareLine.style.opacity = "0.75";
+    stareLine.setAttribute("x1", "156");
+    stareLine.setAttribute("y1", "109");
+
+    invig.style.transition = "transform 1.35s linear";
+    invig.setAttribute("transform", "translate(282, 118)");
+
+    stareLine.style.transition = "all 1.35s linear";
+    stareLine.setAttribute("x1", "274");
+    stareLine.setAttribute("y1", "109");
+  }, 2400));
+
+  cutsceneTimers.push(setTimeout(() => {
+    invig.classList.remove("invig-walking");
+    stareLine.style.opacity = "0";
+    mouthLine.style.opacity = "0";
+    mouthShock.style.opacity = "1";
+    stolenPaper.style.opacity = "0";
+
+    caption.textContent = "💥 WATCH OUT! She wasn't looking and tripped on a chair leg!";
+    stage.classList.add("stage-shake");
+
+    trippingChair.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+    trippingChair.setAttribute("transform", "rotate(26, 0, 58)");
+
+    invig.style.transition = "transform 0.45s ease-out";
+    invig.setAttribute("transform", "translate(308, 126)");
+
+    fallPivot.style.transition = "transform 0.48s cubic-bezier(0.55, 0.08, 0.68, 0.53)";
+    fallPivot.setAttribute("transform", "rotate(84, 0, 72)");
+
+    crashBadge.style.opacity = "1";
+    flyingPapers.style.opacity = "1";
+    flyingPapers.classList.add("papers-flying");
+  }, 3780));
+
+  cutsceneTimers.push(setTimeout(() => {
+    crashBadge.style.opacity = "0";
+    caption.textContent = "😅 Test collected safely... mostly! Check your score below.";
+  }, 4900));
+}
+
+function setMarkingMode(mode) {
+  if (timerRunning || testFinishedByTimer) return;
+  markingMode = mode;
+
+  document.querySelectorAll(".mode-pill").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.mode === mode);
+  });
+
+  const desc = document.getElementById("markingModeDesc");
+  const liveBadge = document.getElementById("liveScoreBadge");
+
+  // Show/hide per-question Check Answer buttons
+  document.querySelectorAll(".btn-check-q").forEach(btn => {
+    btn.style.display = mode === "instant" ? "inline-block" : "none";
+  });
+
+  if (mode === "instant") {
+    desc.textContent = "Marks each question as soon as you press Enter, click Check Answer, or move to the next box";
+    liveBadge.style.display = "inline-block";
+    currentQuestions.forEach(q => {
+      if (isQuestionAnswered(q)) {
+        q.checked = true;
+        markSingleQuestion(q);
+      }
+    });
+    updateLiveScoreBadge();
+  } else {
+    desc.textContent = "Answers are marked together when you submit or time runs out";
+    liveBadge.style.display = "none";
+    currentQuestions.forEach(q => {
+      q.checked = false;
+      clearQuestionMark(q.id);
+    });
+  }
+}
+
+function evaluateSingleQuestion(q) {
+  let isCorrect = false;
+  let correctText = "";
+
+  if (q.type === "mcq") {
+    const selected = document.querySelector(`input[name="q-${q.id}"]:checked`);
+    correctText = q.options[q.answerIndex];
+    if (selected && parseInt(selected.value, 10) === q.answerIndex) {
+      isCorrect = true;
+    }
+  } else {
+    const inputEl = document.getElementById(`input-${q.id}`);
+    const userRaw = inputEl ? inputEl.value.trim() : "";
+    const userNorm = normalizeText(userRaw);
+    correctText = q.displayAnswer;
+    isCorrect = q.accepted.some(acc => normalizeText(acc) === userNorm);
+  }
+
+  return { isCorrect, correctText };
+}
+
+function markSingleQuestion(q) {
+  const card = document.getElementById(`card-${q.id}`);
+  const fb = document.getElementById(`feedback-${q.id}`);
+  if (!card || !fb) return false;
+
+  card.classList.remove("correct", "incorrect");
+  fb.classList.remove("correct", "incorrect", "visible");
+
+  if (!isQuestionAnswered(q)) {
+    q.checked = false;
+    fb.innerHTML = "";
+    updateLiveScoreBadge();
+    return false;
+  }
+
+  q.checked = true;
+  const { isCorrect, correctText } = evaluateSingleQuestion(q);
+  if (isCorrect) {
+    card.classList.add("correct");
+    fb.classList.add("correct", "visible");
+    fb.innerHTML = `<strong>Correct!</strong> ${q.explanation}`;
+  } else {
+    card.classList.add("incorrect");
+    fb.classList.add("incorrect", "visible");
+    fb.innerHTML = `<strong>Incorrect.</strong> Correct answer: <strong>${correctText}</strong><br>${q.explanation}`;
+  }
+
+  updateLiveScoreBadge();
+  return isCorrect;
+}
+
+function updateLiveScoreBadge() {
+  const badge = document.getElementById("liveScoreBadge");
+  if (!badge) return;
+  const visible = getVisibleQuestions();
+  let markedCount = 0;
+  let correctCount = 0;
+  visible.forEach(q => {
+    if (q.checked && isQuestionAnswered(q)) {
+      markedCount++;
+      if (evaluateSingleQuestion(q).isCorrect) correctCount++;
+    }
+  });
+  badge.textContent = `Live Mark: ${correctCount} / ${markedCount} checked (${visible.length} total)`;
+}
+
+generateNewQuestionSet();
+initFilters();
+renderQuestions();
+renderTimerDisplay();
+</script>
+</body>
+</html>
